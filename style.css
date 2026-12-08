@@ -1280,8 +1280,6 @@ video {
   }
 }
 
-
-/* Mobile: invitation paper peeks out before opening */
 @media (max-width: 480px) {
   .envelope {
     height: 190px;
@@ -1291,18 +1289,8 @@ video {
   .invitation-paper {
     height: 175px;
     bottom: 7px;
-    left: 7%;
-    width: 86%;
-    z-index: 2;
-    transform: translateY(-12px);
+    transform: translateY(0);
     padding: 10px 6px;
-    gap: 2px;
-  }
-
-  .paper-ornament {
-    display: block;
-    font-size: 12px;
-    line-height: 1;
   }
 
   .intro.opening .invitation-paper {
