@@ -22,7 +22,15 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: "Noto Serif Devanagari", serif;
+
+  /* Lock scrolling before opening invitation */
+  overflow: hidden;
   overflow-x: hidden;
+}
+
+/* Enable scrolling after clicking Open Invitation */
+body.invitation-open {
+  overflow-y: auto;
 }
 
 button {
@@ -508,4 +516,22 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+
+
+/* Hide scrollbar while keeping scrolling functional */
+html {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  overflow-x: hidden;
 }

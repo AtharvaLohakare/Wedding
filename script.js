@@ -15,14 +15,22 @@ openButton.addEventListener("click", openInvitation);
 musicButton.addEventListener("click", toggleMusic);
 
 function openInvitation() {
+
+  // Unlock page scrolling
+  document.body.classList.add("invitation-open");
+
+  // Hide opening screen
   intro.classList.add("hide");
 
+  // Start wedding music
   startMusic();
 
+  // Start floating petals
   if (!petalsStarted) {
     petalsStarted = true;
     createPetals();
   }
+
 }
 
 // Start background music
