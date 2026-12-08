@@ -1219,3 +1219,63 @@ video {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+/* Elegant invitation letter design */
+
+.invitation-paper {
+  padding: 12px 8px;
+  text-align: center;
+  background: linear-gradient(145deg, #fffdf8, #f4e8d0);
+  border: 2px solid #c5a15d;
+  outline: 1px solid rgba(197,161,93,.5);
+  outline-offset: -6px;
+  gap: 2px;
+}
+
+.paper-ornament {
+  color: #b58b49;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin: 3px 0;
+}
+
+.invitation-paper .paper-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #876333;
+  margin-bottom: 5px;
+}
+
+.invitation-paper strong {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(29px, 8vw, 38px);
+  line-height: 1;
+  color: #53152e;
+}
+
+.invitation-paper .paper-amp {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  color: #b58b49;
+}
+
+.invitation-paper .paper-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #76512d;
+  margin-top: 5px;
+}
+
+@media (max-width: 360px) {
+  .invitation-paper strong {
+    font-size: 28px;
+  }
+
+  .invitation-paper .paper-heading {
+    font-size: 8px;
+  }
+}
