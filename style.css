@@ -903,15 +903,26 @@ video {
    RESPONSIVE ROYAL ENVELOPE
 ===================================== */
 
+/* =========================================
+   FINAL ROYAL ENVELOPE - CLEAN FIX
+========================================= */
+
 .intro {
-  overflow-y: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow-x: hidden;
+  overflow-y: auto;
   padding: 24px 16px;
 }
 
 .intro-content {
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
+  flex: 0 0 auto;
   margin: auto;
   padding: 20px 12px;
   border: none;
@@ -919,8 +930,18 @@ video {
 }
 
 .intro h1 {
-  font-size: clamp(40px, 9vw, 68px);
-  margin: 15px 0;
+  font-size: clamp(38px, 9vw, 65px);
+  line-height: 1.2;
+  margin: 16px 0;
+}
+
+.intro-symbol {
+  font-size: clamp(25px, 6vw, 38px);
+}
+
+.intro-small {
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
 .envelope-trigger {
@@ -928,145 +949,166 @@ video {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  margin: 35px auto 0;
+  padding: 0;
   border: 0;
   background: transparent;
-  cursor: pointer;
-  margin: 30px auto 0;
   color: var(--gold-light);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
 }
 
 .envelope {
   position: relative;
   width: min(310px, 82vw);
-  height: clamp(150px, 48vw, 195px);
-  perspective: 900px;
-  filter: drop-shadow(0 15px 18px rgba(0,0,0,.3));
+  height: clamp(145px, 48vw, 190px);
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.35));
 }
 
-/* Back of envelope */
+/* Envelope back */
 .envelope-back {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #4b1028;
+  background: linear-gradient(135deg, #722b43, #390d20);
   border: 1px solid var(--gold);
-  border-radius: 3px;
 }
 
 /* Invitation card */
 .invitation-paper {
   position: absolute;
-  z-index: 2;
   left: 7%;
-  bottom: 5px;
+  bottom: 4px;
   width: 86%;
-  height: 90%;
-  background: linear-gradient(145deg, #fffdf5, #f0dfbd);
-  border: 1px solid #d7b36a;
-  color: var(--wine);
+  height: 92%;
+  z-index: 2;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 3px;
+
+  background: linear-gradient(145deg, #fffdf5, #f0dfbd);
+  border: 1px solid #d7b36a;
+  color: var(--wine);
+
   transition: transform 1s ease;
 }
 
 .invitation-paper span:first-child {
-  font-size: 12px;
   color: #9a6d35;
+  font-size: 12px;
 }
 
 .invitation-paper strong {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(25px, 8vw, 34px);
+  font-size: clamp(27px, 8vw, 36px);
   font-weight: 400;
 }
 
-.paper-amp {
-  color: #b58b49;
-}
-
 .invitation-paper small {
+  margin-top: 5px;
   font-size: 12px;
   letter-spacing: 3px;
-  margin-top: 4px;
 }
 
+.paper-amp,
 .paper-flower {
   color: #b58b49;
 }
 
-/* Front triangular folds */
+/* Front of envelope */
 .envelope-front {
   position: absolute;
   inset: 0;
   z-index: 3;
   background: linear-gradient(145deg, #6a2039, #390d20);
-  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
-  border-bottom: 1px solid var(--gold);
+  clip-path: polygon(
+    0 0,
+    50% 65%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
 }
 
-/* Top opening flap */
+/* Top flap */
 .envelope-flap {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 65%;
   z-index: 4;
-  background: linear-gradient(145deg, #9b5367, #5b1931);
+
+  background: linear-gradient(145deg, #a75e72, #5b1931);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
+
   transform-origin: top center;
-  transition: transform .9s ease, opacity .5s ease;
+  transform: rotateX(0deg);
+  backface-visibility: hidden;
+
+  transition:
+    transform .9s ease,
+    z-index 0s .45s;
 }
 
 /* Golden wax seal */
 .envelope-seal {
   position: absolute;
-  z-index: 5;
-  top: 42%;
+  top: 43%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
+  z-index: 5;
+
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
+
+  transform: translate(-50%, -50%);
+  border: 2px solid #f7e4b2;
+  border-radius: 50%;
+
   background: radial-gradient(circle, #f7e4b2, #b58b49);
   color: #390d20;
-  border: 2px solid #f7e4b2;
-  box-shadow: 0 0 18px rgba(215,179,106,.5);
-  font-size: 20px;
+  font-size: 21px;
+
+  box-shadow: 0 0 20px rgba(215,179,106,.5);
   transition: opacity .3s, transform .3s;
 }
 
+/* Instruction */
 .envelope-label {
+  display: block;
   margin-top: 22px;
+  color: var(--gold-light);
   font-size: 11px;
   letter-spacing: 2px;
-  color: var(--gold-light);
-  animation: sealGlow 2s infinite;
+  animation: envelopeGlow 2s infinite;
 }
 
 .intro-bottom {
-  margin-top: 18px;
-  font-size: 12px;
+  margin-top: 20px;
   color: #e9d4a7;
+  font-size: 12px;
 }
 
-@keyframes sealGlow {
-  50% {
-    text-shadow: 0 0 12px #f2dfaa;
-  }
-}
-
-/* Opening animation */
+/* OPENING ANIMATION */
 .intro.opening .envelope-flap {
   transform: rotateX(180deg);
-  opacity: .8;
+  z-index: 0;
 }
 
 .intro.opening .invitation-paper {
-  transform: translateY(-65%);
+  z-index: 6;
+  transform: translateY(-72%);
 }
 
 .intro.opening .envelope-seal {
@@ -1078,73 +1120,69 @@ video {
   opacity: 0;
 }
 
+/* Fade out after opening */
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Glow */
+@keyframes envelopeGlow {
+  50% {
+    text-shadow: 0 0 12px var(--gold);
+  }
+}
+
 /* Tablet */
 @media (min-width: 481px) and (max-width: 768px) {
   .intro-content {
-    max-width: 430px;
-  }
-
-  .envelope {
-    width: min(300px, 75vw);
+    max-width: 420px;
   }
 }
 
 /* Mobile */
 @media (max-width: 480px) {
   .intro {
-    padding: 18px 14px;
+    padding: 18px 12px;
   }
 
   .intro-content {
-    padding: 15px 8px;
-  }
-
-  .intro-symbol {
-    font-size: 27px;
-  }
-
-  .intro-small {
-    font-size: 9px;
-    letter-spacing: 2px;
+    padding: 12px 5px;
   }
 
   .intro h1 {
     font-size: clamp(36px, 10vw, 48px);
   }
 
-  .intro p {
-    font-size: 12px;
-  }
-
   .envelope {
-    width: min(280px, 82vw);
+    width: min(280px, 84vw);
     height: 165px;
   }
 
   .envelope-label {
     font-size: 10px;
-    letter-spacing: 1.5px;
   }
 }
 
-/* Very small phones */
+/* Small mobile */
 @media (max-width: 360px) {
-  .intro h1 {
-    font-size: 36px;
-  }
-
   .envelope {
     width: 245px;
     height: 145px;
   }
 
   .envelope-seal {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .intro h1 {
+    font-size: 35px;
   }
 }
 
-/* Landscape phones */
+/* Landscape mobile */
 @media (max-height: 500px) and (orientation: landscape) {
   .intro {
     align-items: flex-start;
@@ -1154,13 +1192,8 @@ video {
     padding: 8px;
   }
 
-  .intro-symbol {
-    font-size: 22px;
-    margin-bottom: 5px;
-  }
-
   .intro h1 {
-    font-size: 38px;
+    font-size: 36px;
     margin: 5px 0;
   }
 
@@ -1178,10 +1211,11 @@ video {
   }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .envelope *,
-  .envelope-trigger {
-    transition: none !important;
+  .envelope-label {
     animation: none !important;
+    transition-duration: .01ms !important;
   }
 }
