@@ -895,3 +895,209 @@ video {
   }
 
 }
+
+
+
+
+
+/* =================================
+   ROYAL WEDDING ENVELOPE
+================================= */
+
+.intro-content {
+  width: min(520px, 100%);
+  border: none;
+  outline: none;
+  padding: 20px;
+  overflow: visible;
+}
+
+.intro h1 {
+  font-size: clamp(45px, 10vw, 68px);
+  margin: 14px 0;
+}
+
+.envelope-trigger {
+  display: block;
+  width: 100%;
+  margin: 32px auto 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--gold-light);
+}
+
+.envelope {
+  position: relative;
+  width: min(320px, 85vw);
+  height: 205px;
+  margin: 0 auto;
+  perspective: 1000px;
+  filter: drop-shadow(0 18px 25px rgba(0,0,0,.35));
+}
+
+/* Invitation card inside envelope */
+.invitation-paper {
+  position: absolute;
+  width: 86%;
+  height: 185px;
+  left: 7%;
+  bottom: 8px;
+  z-index: 2;
+  background: linear-gradient(145deg, #fffdf5, #f2e2c2);
+  color: var(--wine);
+  border: 1px solid #d7b36a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: transform 1.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.invitation-paper span:first-child {
+  font-size: 12px;
+  color: #9a6d35;
+}
+
+.invitation-paper strong {
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.paper-amp {
+  font-family: "Cormorant Garamond", serif;
+  color: #b58b49;
+}
+
+.invitation-paper small {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.paper-flower {
+  color: #b58b49;
+  font-size: 18px;
+}
+
+/* Envelope base */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #7b3049, #390d20);
+  border: 1px solid var(--gold);
+}
+
+/* Front folds */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(145deg, #5b1931, #390d20);
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Opening flap */
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 65%;
+  z-index: 4;
+  background: linear-gradient(145deg, #9a5265, #5b1931);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 1s ease, z-index 0s .5s;
+  backface-visibility: visible;
+}
+
+/* Golden seal */
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #f5dfa4, #b58b49);
+  color: #390d20;
+  border: 2px solid #f7e4b2;
+  box-shadow: 0 0 20px rgba(215,179,106,.4);
+  font-size: 22px;
+  transition: opacity .4s, transform .4s;
+}
+
+.envelope-label {
+  display: block;
+  margin-top: 23px;
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  font-size: 11px;
+  animation: sealGlow 2s infinite;
+}
+
+.intro-bottom {
+  margin-top: 22px;
+  color: #e9d4a7;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Envelope opening */
+.intro.opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.intro.opening .invitation-paper {
+  transform: translateY(-115px);
+}
+
+.intro.opening .envelope-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.5);
+}
+
+.intro.opening .envelope-label {
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+@keyframes sealGlow {
+  50% {
+    text-shadow: 0 0 12px #f2dfaa;
+  }
+}
+
+/* Small-screen adjustment */
+@media (max-width: 480px) {
+  .envelope {
+    height: 185px;
+  }
+
+  .invitation-paper {
+    height: 165px;
+  }
+
+  .intro-content {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope *,
+  .envelope-trigger {
+    transition-duration: .01ms !important;
+    animation: none !important;
+  }
+}

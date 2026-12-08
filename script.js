@@ -14,24 +14,37 @@ openButton.addEventListener("click", openInvitation);
 // Music controls
 musicButton.addEventListener("click", toggleMusic);
 
+
 function openInvitation() {
 
-  // Unlock page scrolling
-  document.body.classList.add("invitation-open");
+  // Prevent repeated clicks
+  if (intro.classList.contains("opening")) return;
 
-  // Hide opening screen
-  intro.classList.add("hide");
+  // Begin envelope animation
+  intro.classList.add("opening");
+  openButton.disabled = true;
 
   // Start wedding music
   startMusic();
 
-  // Start floating petals
-  if (!petalsStarted) {
-    petalsStarted = true;
-    createPetals();
-  }
+  // Wait for envelope animation before revealing website
+  setTimeout(() => {
+
+    intro.classList.add("hide");
+
+    // Unlock page scrolling
+    document.body.classList.add("invitation-open");
+
+    // Start floating golden petals
+    if (!petalsStarted) {
+      petalsStarted = true;
+      createPetals();
+    }
+
+  }, 1800);
 
 }
+
 
 // Start background music
 function startMusic() {
