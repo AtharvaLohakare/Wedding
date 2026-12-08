@@ -535,3 +535,363 @@ body::-webkit-scrollbar {
 body {
   overflow-x: hidden;
 }
+
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+   Mobile, Tablet, Laptop and Desktop
+===================================== */
+
+/* Prevent horizontal overflow */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet and smaller laptops */
+@media (max-width: 768px) {
+
+  .section {
+    padding: 65px 22px;
+  }
+
+  .intro {
+    padding: 20px;
+  }
+
+  .intro-content {
+    max-width: 450px;
+    padding: 45px 22px;
+  }
+
+  .intro h1 {
+    font-size: clamp(45px, 10vw, 65px);
+  }
+
+  .intro-symbol {
+    font-size: 34px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding: 55px 20px;
+  }
+
+  .hero-inner {
+    width: 100%;
+  }
+
+  .couple {
+    font-size: clamp(55px, 11vw, 85px);
+  }
+
+  .invocation {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(34px, 7vw, 48px);
+  }
+
+  .invitation-text {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+  .ganesh-card,
+  .event-card {
+    width: 100%;
+  }
+
+  .countdown {
+    gap: 12px;
+  }
+
+  .time-box {
+    width: 90px;
+  }
+
+  .time-box span {
+    font-size: 35px;
+  }
+
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+
+  .intro {
+    padding: 18px;
+  }
+
+  .intro-content {
+    width: 100%;
+    padding: 38px 16px;
+  }
+
+  .intro-symbol {
+    font-size: 29px;
+    margin-bottom: 16px;
+  }
+
+  .intro-small {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .intro h1 {
+    font-size: clamp(42px, 11vw, 56px);
+    margin: 17px 0;
+  }
+
+  .intro p {
+    font-size: 13px;
+  }
+
+  .open-btn {
+    padding: 14px 22px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .section {
+    padding: 58px 17px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .section-title {
+    font-size: clamp(30px, 9vw, 40px);
+    line-height: 1.4;
+  }
+
+  .gold-line {
+    margin: 18px auto;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding: 45px 17px;
+  }
+
+  .hero-top {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .ganesh {
+    font-size: 43px;
+    margin: 25px 0 12px;
+  }
+
+  .invocation {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 25px;
+  }
+
+  .couple {
+    font-size: clamp(48px, 12vw, 65px);
+    line-height: 1.35;
+    margin: 12px 0;
+  }
+
+  .ampersand {
+    margin: 0 4px;
+  }
+
+  .hero-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero-date {
+    font-size: 19px;
+    letter-spacing: 3px;
+    margin-top: 18px;
+  }
+
+  .hero-bottom {
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .ornament {
+    font-size: 20px;
+    letter-spacing: 6px;
+  }
+
+  .ganesh-card {
+    padding: 28px 16px;
+  }
+
+  .ganesh-card .symbol {
+    font-size: 32px;
+  }
+
+  .ganesh-card p {
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  .invitation-text {
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 270px;
+    gap: 12px;
+    margin: 28px auto 0;
+  }
+
+  .time-box {
+    width: 100%;
+    padding: 16px 8px;
+  }
+
+  .time-box span {
+    font-size: 34px;
+  }
+
+  .time-box small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .event-card {
+    padding: 30px 17px;
+  }
+
+  .event-card h3 {
+    font-size: 21px;
+  }
+
+  .event-card p {
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .map-btn {
+    padding: 13px 19px;
+    font-size: 11px;
+  }
+
+  .blessings p {
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  footer {
+    padding: 42px 16px;
+  }
+
+  .footer-names {
+    font-size: 43px;
+  }
+
+  .music-btn {
+    width: 44px;
+    height: 44px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+
+  .intro-content {
+    padding: 30px 13px;
+  }
+
+  .intro h1 {
+    font-size: 39px;
+  }
+
+  .open-btn {
+    padding: 12px 16px;
+    font-size: 10px;
+  }
+
+  .couple {
+    font-size: 45px;
+  }
+
+  .invocation {
+    font-size: 12px;
+  }
+
+  .hero-date {
+    font-size: 17px;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+
+  .countdown {
+    gap: 9px;
+  }
+
+  .time-box span {
+    font-size: 30px;
+  }
+
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .intro {
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .intro-content {
+    padding: 22px 18px;
+  }
+
+  .intro-symbol {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+
+  .intro h1 {
+    font-size: 42px;
+    margin: 8px 0;
+  }
+
+  .intro p {
+    font-size: 12px;
+  }
+
+  .open-btn {
+    margin-top: 14px;
+  }
+
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}
