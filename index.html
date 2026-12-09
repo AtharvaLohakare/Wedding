@@ -1,346 +1,348 @@
 <!DOCTYPE html>
-<html lang="mr">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#390d20">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Namrata & Shreyas | Wedding Invitation</title>
 
+  <meta name="description" content="With love and blessings, join us to celebrate the wedding of Namrata Ruikar and Shreyas Murti on 27 January 2027.">
 
-<!-- SEO -->
-<meta name="description" content="Celebrate the wedding of Namrata Ruikar and Shreyas Murti on 27 January 2027. You are cordially invited to share their special day.">
+  <meta property="og:title" content="Namrata & Shreyas | Wedding Invitation">
+  <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="wedding-preview.png">
 
-<meta name="keywords" content="Namrata Shreyas wedding, Marathi wedding invitation, Indian wedding, 27 January 2027">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<meta name="author" content="Namrata & Shreyas">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<meta name="robots" content="index, follow">
-
-<link rel="canonical" href="https://namratashreyas.netlify.app/">
-
-<!-- Open Graph: WhatsApp, Facebook and social sharing -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Namrata & Shreyas | Wedding Invitation">
-<meta property="og:description" content="With the blessings of our families, join us to celebrate the wedding of Namrata & Shreyas on 27 January 2027.">
-<meta property="og:url" content="https://namratashreyas.netlify.app/">
-<meta property="og:image" content="https://namratashreyas.netlify.app/wedding-preview.png">
-<meta property="og:image:secure_url" content="https://namratashreyas.netlify.app/wedding-preview.png">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Namrata and Shreyas Wedding Invitation - 27 January 2027">
-<meta property="og:locale" content="en_IN">
-<meta property="og:site_name" content="Namrata & Shreyas Wedding">
-
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Namrata & Shreyas | Wedding Invitation">
-<meta name="twitter:description" content="Join us to celebrate Namrata & Shreyas on 27 January 2027.">
-<meta name="twitter:image" content="https://namratashreyas.netlify.app/wedding-preview.png">
-
-
-
-
-    <title>Namrata & Shreyas | Wedding Invitation</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Opening Invitation -->
+  <!-- Opening screen -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
 
-    <!-- Royal Envelope Opening -->
-    <div class="intro" id="intro">
-        <div class="intro-content">
+      <div class="welcome-symbol">ॐ</div>
 
-            <div class="intro-symbol">॥ श्री गणेशाय नमः ॥</div>
+      <p class="welcome-small">A CELEBRATION OF LOVE</p>
 
-            <div class="intro-small">A WEDDING CELEBRATION</div>
+      <h1>
+        Namrata
+        <span>&</span>
+        Shreyas
+      </h1>
 
-            <h1>Namrata & Shreyas</h1>
+      <div class="welcome-divider"></div>
 
-            <p>With the blessings of our families</p>
+      <p class="welcome-date">27 · 01 · 2027</p>
 
-            <button class="envelope-trigger" id="openInvitation" aria-label="Open wedding invitation">
+      <button id="openInvitation" class="open-button">
+        Open Invitation
+        <span>♥</span>
+      </button>
 
-                <div class="envelope">
+      <p class="welcome-note">With love, we invite you to celebrate with us</p>
 
-
-                    <div class="invitation-paper">
-
-                        <div class="paper-ornament">✦ ❖ ✦</div>
-
-                        <span class="paper-heading">YOU ARE CORDIALLY INVITED</span>
-
-                        <strong>Namrata</strong>
-
-                        <span class="paper-amp">&</span>
-
-                        <strong>Shreyas</strong>
-
-                        <span class="paper-date">27 JANUARY 2027</span>
-
-                        <div class="paper-ornament">✦ ❖ ✦</div>
-
-                    </div>
-
-
-                    <div class="envelope-back"></div>
-                    <div class="envelope-front"></div>
-                    <div class="envelope-flap"></div>
-
-                    <div class="envelope-seal">ॐ</div>
-
-                </div>
-
-                <span class="envelope-label">✦ &nbsp; OPEN INVITATION &nbsp; ✦</span>
-
-            </button>
-
-            <p class="intro-bottom">A beautiful beginning of forever</p>
-
-        </div>
     </div>
+  </div>
 
 
-    <!-- Background Music -->
-    <audio id="weddingMusic" loop preload="none">
-        <source src="wedding-music.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Background music -->
+  <audio id="weddingMusic" loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+  </audio>
 
-    <button class="music-btn" id="musicButton" aria-label="Toggle background music" aria-pressed="false">
-        ♪
-    </button>
+  <button class="music-button" id="musicButton" aria-label="Play music">
+    ♫
+  </button>
 
-    <!-- Hero Section -->
-    <header class="hero">
 
-        <div class="hero-inner">
+  <!-- Home / Hero -->
+  <header class="hero" id="home">
 
-            <div class="hero-top">॥ शुभविवाह ॥</div>
+    <div class="hero-decoration decoration-one">❀</div>
+    <div class="hero-decoration decoration-two">✿</div>
+    <div class="hero-decoration decoration-three">❀</div>
 
-            <div class="ganesh">ॐ</div>
+    <div class="hero-content">
 
-            <p class="invocation">
-                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
-                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
-            </p>
+      <p class="hero-overline">॥ श्री गणेशाय नमः ॥</p>
 
-            <div class="ornament">✦ ❖ ✦</div>
+      <div class="ganesh-symbol">ॐ</div>
 
-            <p class="hero-caption">
-                TOGETHER WITH THEIR FAMILIES
-            </p>
+      <p class="ganesh-mantra">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+      </p>
 
-            <h1 class="couple">
-                Namrata <span class="ampersand">&</span> Shreyas
-            </h1>
+      <div class="gold-divider">
+        <span></span>
+        <i>♥</i>
+        <span></span>
+      </div>
 
-            <div class="hero-date">27 · 01 · 2027</div>
+      <p class="hero-subtitle">Together with our families</p>
 
-            <div class="hero-bottom">
-                दोन हृदयांचा सुंदर मिलाफ<br>
-                एका नव्या आयुष्याची मंगल सुरुवात
-            </div>
+      <h1 class="couple-names">
+        Namrata
+        <span class="ampersand">&</span>
+        Shreyas
+      </h1>
+
+      <p class="hero-description">
+        Joyfully invite you to share in the celebration
+        of our wedding
+      </p>
+
+      <div class="hero-date">
+        <span>WEDNESDAY</span>
+        <strong>27</strong>
+        <span>JANUARY · 2027</span>
+      </div>
+
+    
+
+    </div>
+  </header>
+
+
+  <!-- Invitation -->
+  <section class="section invitation-section" id="invitation">
+
+    <div class="section-inner">
+
+      <p class="section-overline">A NOTE FROM OUR HEARTS</p>
+
+      <h2 class="script-heading">Wedding Invitation</h2>
+
+      <div class="section-divider">❀</div>
+
+      <p class="invitation-text">
+        With the blessings of the Almighty and our elders,
+        we joyfully invite you to join us as we begin a beautiful
+        new chapter of our lives.
+      </p>
+
+      <p class="invitation-text marathi-text">
+        सस्नेह निमंत्रण
+      </p>
+
+      <p class="invitation-text">
+        Your presence, love and blessings will make our special
+        day even more memorable. We look forward to celebrating
+        this beautiful occasion with you.
+      </p>
+
+      <div class="invitation-signature">
+        With love,<br>
+        <span>Namrata & Shreyas</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Our Family - placed BEFORE countdown -->
+  <section class="section family-section" id="family">
+
+    <div class="section-inner">
+
+      <p class="section-overline">OUR ROOTS · OUR BLESSINGS</p>
+
+      <h2 class="script-heading">Our Family</h2>
+
+      <div class="section-divider">❀</div>
+
+      <p class="section-intro">
+        Two families, one beautiful celebration.
+        We are grateful for the love and blessings
+        that have brought us together.
+      </p>
+
+      <div class="family-grid">
+
+        <div class="family-card">
+
+          <div class="family-flower">❀</div>
+
+          <h3>Bride's Family</h3>
+
+          <div class="family-line"></div>
+
+          <p class="family-name">Namrata Ruikar</p>
+          <p>Alka Ruikar</p>
+          <p>Abhishek Ruikar</p>
+          <p>Priya Ruikar</p>
+          <p class="family-special">Little Meera</p>
 
         </div>
 
-    </header>
 
-    <main>
+        <div class="family-card">
 
-        <!-- Ganesh Blessings -->
-        <section class="section ganesh-section">
+          <div class="family-flower">❀</div>
 
-            <div class="eyebrow">DIVINE BLESSINGS</div>
+          <h3>Groom's Family</h3>
 
-            <h2 class="section-title">श्री गणेश वंदना</h2>
+          <div class="family-line"></div>
 
-            <div class="gold-line"></div>
+          <p class="family-name">Shreyas Murti</p>
+          <p>Rajan Murti</p>
+          <p>Vidya Murti</p>
 
-            <div class="ganesh-card">
-
-                <div class="symbol">॥ श्री गणेशाय नमः ॥</div>
-
-                <p>
-                    वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
-                    निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
-                </p>
-
-                <div class="ornament">✧ ❀ ✧</div>
-
-                <p>
-                    श्री गणरायाच्या आशीर्वादाने<br>
-                    एका मंगलमय सोहळ्याची सुरुवात...
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- Invitation -->
-        <section class="section invitation">
-
-            <div class="eyebrow">YOU ARE CORDIALLY INVITED</div>
-
-            <h2 class="section-title">सस्नेह निमंत्रण</h2>
-
-            <div class="gold-line"></div>
-
-            <div class="invitation-text">
-
-                <p>
-                    स्नेहबंधांच्या सुंदर नात्यांना साक्षी ठेवून,<br>
-                    आनंदाच्या आणि प्रेमाच्या नव्या पर्वाची सुरुवात होत आहे.
-                </p>
-
-                <br>
-
-                <p>
-                    <strong>नम्रता रुईकर</strong> आणि
-                    <strong>श्रेयस मूर्ती</strong>
-                </p>
-
-                <br>
-
-                <p>
-                    यांच्या शुभविवाह सोहळ्यास आपण सहकुटुंब,
-                    सहपरिवार उपस्थित राहून नवदांपत्यास
-                    शुभाशीर्वाद द्यावेत, ही नम्र विनंती.
-                </p>
-
-                <div class="ornament">✦ ❖ ✦</div>
-
-                <p>
-                    आपली उपस्थिती हाच आमच्यासाठी अनमोल आशीर्वाद!
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- Countdown -->
-        <section class="section countdown-section">
-
-            <div class="eyebrow">THE BIG DAY IS COMING</div>
-
-            <h2 class="section-title">उत्सवाची उलटी गणना</h2>
-
-            <div class="gold-line"></div>
-
-            <p>We can't wait to celebrate with you</p>
-
-            <div class="countdown">
-
-                <div class="time-box">
-                    <span id="days">000</span>
-                    <small>DAYS</small>
-                </div>
-
-                <div class="time-box">
-                    <span id="hours">00</span>
-                    <small>HOURS</small>
-                </div>
-
-                <div class="time-box">
-                    <span id="minutes">00</span>
-                    <small>MINUTES</small>
-                </div>
-
-                <div class="time-box">
-                    <span id="seconds">00</span>
-                    <small>SECONDS</small>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Wedding Venue -->
-        <section class="section event-section">
-
-            <div class="eyebrow">SAVE THE DATE</div>
-
-            <h2 class="section-title">शुभविवाह सोहळा</h2>
-
-            <div class="gold-line"></div>
-
-            <div class="event-card">
-
-                <div class="event-icon">❀</div>
-
-                <h3>Wedding Ceremony</h3>
-
-                <p>
-                    बुधवार, २७ जानेवारी २०२७<br>
-                    <strong>Vasvi Kalyan Mandapam</strong>
-                </p>
-
-                <p>
-                    आपली उपस्थिती आणि शुभाशीर्वाद<br>
-                    अपेक्षित आहेत.
-                </p>
-
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Vasvi+Kalyan+Mandapam"
-                    target="_blank" rel="noopener noreferrer">
-                    VIEW VENUE ON MAP ↗
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- Blessings -->
-        <section class="section blessings">
-
-            <div class="eyebrow">WITH LOVE & GRATITUDE</div>
-
-            <h2 class="section-title">आपले आशीर्वाद</h2>
-
-            <div class="gold-line"></div>
-
-            <p>
-                नव्या स्वप्नांना, नव्या आशांना आणि
-                आयुष्यभराच्या सुंदर सहप्रवासाला
-                आपले प्रेम आणि आशीर्वाद लाभू देत.
-            </p>
-
-            <div class="ornament">✦ ❀ ✦</div>
-
-            <p>आपली वाट पाहत आहोत!</p>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-
-        <div class="eyebrow">CELEBRATING LOVE</div>
-
-        <div class="footer-names">
-            Namrata & Shreyas
         </div>
 
-        <p>27 January 2027</p>
+      </div>
 
-        <div class="ornament">✧ ❖ ✧</div>
+    </div>
+  </section>
 
-        <p class="footer-credit">MADE WITH LOVE</p>
 
-    </footer>
+  <!-- Countdown -->
+  <section class="section countdown-section" id="countdown">
+
+    <div class="section-inner">
+
+      <p class="section-overline">THE BIG DAY IS APPROACHING</p>
+
+      <h2 class="script-heading">Counting the Moments</h2>
+
+      <div class="section-divider">♥</div>
+
+      <p class="section-intro">
+        Every moment brings us closer to forever.
+      </p>
+
+      <div class="countdown-grid">
+
+        <div class="countdown-box">
+          <strong id="days">000</strong>
+          <span>Days</span>
+        </div>
+
+        <div class="countdown-box">
+          <strong id="hours">00</strong>
+          <span>Hours</span>
+        </div>
+
+        <div class="countdown-box">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+
+        <div class="countdown-box">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
+
+      </div>
+
+      <p class="countdown-message" id="countdownMessage">
+        Until we begin our forever.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- Save the date -->
+  <section class="section date-section" id="date">
+
+    <div class="date-card">
+
+      <p class="section-overline">PLEASE SAVE THE DATE</p>
+
+      <h2 class="script-heading">A Day to Remember</h2>
+
+      <div class="date-number">27</div>
+
+      <p class="date-month">JANUARY 2027</p>
+
+      <p class="date-weekday">WEDNESDAY</p>
+
+      <div class="section-divider">❀</div>
+
+      <p class="date-message">
+        We can't wait to celebrate with you!
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- Venue -->
+  <section class="section venue-section" id="venue">
+
+    <div class="section-inner">
+
+      <p class="section-overline">WHERE OUR FOREVER BEGINS</p>
+
+      <h2 class="script-heading">The Venue</h2>
+
+      <div class="section-divider">❀</div>
+
+      <div class="venue-card">
+
+        <div class="venue-icon">⌖</div>
+
+        <h3>Vasvi Kalyan Mandapam</h3>
+
+        <p>
+          We look forward to welcoming you
+          and celebrating together.
+        </p>
+
+        <a
+          class="map-button"
+          href="https://www.google.com/maps/search/?api=1&query=Vasvi+Kalyan+Mandapam"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on Google Maps
+          <span>↗</span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Closing -->
+  <footer class="footer">
+
+    <div class="footer-symbol">♥</div>
+
+    <p class="footer-small">WITH LOVE AND GRATITUDE</p>
+
+    <h2>Namrata <span>&</span> Shreyas</h2>
+
+    <p class="footer-date">27 January 2027</p>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-thankyou">
+      Thank you for being a part of our story.
+    </p>
+
+    <p class="footer-blessing">
+      शुभमंगल सावधान
+    </p>
+
+  </footer>
+
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+  </button>
+
+
+  <script src="script.js"></script>
 
 </body>
-
 </html>

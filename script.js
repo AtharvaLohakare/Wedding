@@ -1,116 +1,86 @@
+// Elements
+const welcomeScreen = document.getElementById("welcomeScreen");
+const openInvitation = document.getElementById("openInvitation");
 
-const music = document.getElementById("weddingMusic");
+const weddingMusic = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
 
-const intro = document.getElementById("intro");
-const openButton = document.getElementById("openInvitation");
-
-let musicPlaying = false;
-let petalsStarted = false;
-
-// Open invitation
-openButton.addEventListener("click", openInvitation);
-
-// Music controls
-musicButton.addEventListener("click", toggleMusic);
+const backToTop = document.getElementById("backToTop");
 
 
-function openInvitation() {
+// Open invitation and automatically scroll after 3 seconds
+openInvitation.addEventListener("click", async () => {
 
-  // Prevent repeated clicks
-  if (intro.classList.contains("opening")) return;
+  welcomeScreen.classList.add("hide");
 
-  // Begin envelope animation
-  intro.classList.add("opening");
-  openButton.disabled = true;
-
-  // Start wedding music
-  startMusic();
-
-  // Wait for envelope animation before revealing website
-  setTimeout(() => {
-
-    intro.classList.add("hide");
-
-    // Unlock page scrolling
-    document.body.classList.add("invitation-open");
-
-    // Start floating golden petals
-    if (!petalsStarted) {
-      petalsStarted = true;
-      createPetals();
-    }
-
-  }, 1800);
-
-}
-
-
-// Start background music
-function startMusic() {
-  music.volume = 0.35;
-
-  music.play()
-    .then(() => {
-      musicPlaying = true;
-      updateMusicButton();
-    })
-    .catch(() => {
-      musicPlaying = false;
-      updateMusicButton();
-    });
-}
-
-// Play / Pause music
-function toggleMusic() {
-
-  if (musicPlaying) {
-    music.pause();
-    musicPlaying = false;
-    updateMusicButton();
-    return;
+  // Start music after the guest clicks
+  try {
+    await weddingMusic.play();
+    musicButton.classList.add("playing");
+    musicButton.setAttribute("aria-label", "Pause music");
+  } catch (error) {
+    console.log("Music could not start automatically.");
   }
 
-  music.play()
-    .then(() => {
-      musicPlaying = true;
-      updateMusicButton();
-    })
-    .catch(() => {
-      alert("Please add wedding-music.mp3 to the website folder.");
+  // Wait 3 seconds, then smoothly scroll to invitation
+  setTimeout(() => {
+
+    document.getElementById("invitation").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
-}
 
-// Update music button appearance
-function updateMusicButton() {
+  }, 3000);
 
-  musicButton.classList.toggle(
-    "playing",
-    musicPlaying
-  );
+});
 
-  musicButton.textContent = musicPlaying ? "♫" : "♪";
 
-  musicButton.setAttribute(
-    "aria-pressed",
-    String(musicPlaying)
-  );
+// Music play / pause button
+musicButton.addEventListener("click", async () => {
 
-}
+  if (weddingMusic.paused) {
 
-// Countdown to 27 January 2027
+    try {
+      await weddingMusic.play();
+      musicButton.classList.add("playing");
+      musicButton.setAttribute("aria-label", "Pause music");
+    } catch (error) {
+      console.log("Unable to play music.");
+    }
+
+  } else {
+
+    weddingMusic.pause();
+    musicButton.classList.remove("playing");
+    musicButton.setAttribute("aria-label", "Play music");
+
+  }
+
+});
+
+
+// Wedding countdown
+const weddingDate = new Date("2027-01-27T00:00:00+05:30").getTime();
+
 function updateCountdown() {
 
-  // January is month 0 in JavaScript
-  const weddingDate = new Date(2027, 0, 27, 0, 0, 0);
+  const now = new Date().getTime();
+  const difference = weddingDate - now;
 
-  const difference = weddingDate.getTime() - Date.now();
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+  const messageElement = document.getElementById("countdownMessage");
 
   if (difference <= 0) {
 
-    ["days", "hours", "minutes", "seconds"].forEach((id) => {
-      document.getElementById(id).textContent = "00";
-    });
+    daysElement.textContent = "000";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+
+    messageElement.textContent = "Today is the beginning of forever!";
 
     return;
   }
@@ -131,53 +101,34 @@ function updateCountdown() {
     (difference / 1000) % 60
   );
 
-  document.getElementById("days").textContent =
-    String(days).padStart(3, "0");
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
+  daysElement.textContent = String(days).padStart(3, "0");
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
 
 }
 
-// Run countdown immediately and update every second
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
 
-// Floating golden petals
-function createPetals() {
+// Back to top button
+window.addEventListener("scroll", () => {
 
-  window.setInterval(() => {
+  if (window.scrollY > 450) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
 
-    const petal = document.createElement("div");
+});
 
-    petal.className = "petal";
+backToTop.addEventListener("click", () => {
 
-    petal.textContent =
-      Math.random() > 0.5 ? "✿" : "❀";
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
-    petal.style.left =
-      Math.random() * 100 + "vw";
-
-    petal.style.fontSize =
-      (12 + Math.random() * 15) + "px";
-
-    petal.style.animationDuration =
-      (7 + Math.random() * 6) + "s";
-
-    document.body.appendChild(petal);
-
-    window.setTimeout(() => {
-      petal.remove();
-    }, 14000);
-
-  }, 650);
-
-}
+});
