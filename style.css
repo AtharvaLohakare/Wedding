@@ -853,3 +853,97 @@ button {
   }
 
 }
+
+
+/* Floating flower petals */
+
+.petal-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  width: 13px;
+  height: 19px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(
+    135deg,
+    #f7deda,
+    #e8bfc0
+  );
+  opacity: 0;
+  animation: petal-fall linear infinite;
+  will-change: transform;
+}
+
+.petal:nth-child(3n) {
+  background: linear-gradient(
+    135deg,
+    #fff3e9,
+    #ead2d0
+  );
+}
+
+.petal:nth-child(4n) {
+  background: linear-gradient(
+    135deg,
+    #f4e5e2,
+    #dce6dc
+  );
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translate3d(65px, 50vh, 0) rotate(180deg);
+    opacity: 0.65;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate3d(-45px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Reduce animation for visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    display: none;
+    animation: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
