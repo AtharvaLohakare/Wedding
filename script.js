@@ -8,7 +8,7 @@ const musicButton = document.getElementById("musicButton");
 const backToTop = document.getElementById("backToTop");
 
 
-// Open invitation and automatically scroll after 3 seconds
+// Open invitation
 openInvitation.addEventListener("click", async () => {
 
   welcomeScreen.classList.add("hide");
@@ -21,16 +21,6 @@ openInvitation.addEventListener("click", async () => {
   } catch (error) {
     console.log("Music could not start automatically.");
   }
-
-  // Wait 3 seconds, then smoothly scroll to invitation
-  setTimeout(() => {
-
-    document.getElementById("invitation").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  }, 3000);
 
 });
 
@@ -135,3 +125,42 @@ backToTop.addEventListener("click", () => {
 
 
 
+
+
+
+
+// ==================================
+// FLOATING FLOWER PETAL SHOWER
+// ==================================
+
+const petalContainer = document.getElementById("petalContainer");
+
+if (
+  petalContainer &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+
+  const petalCount = window.innerWidth < 600 ? 15 : 28;
+
+  for (let i = 0; i < petalCount; i++) {
+
+    const petal = document.createElement("span");
+
+    petal.classList.add("petal");
+
+    petal.style.left = Math.random() * 100 + "%";
+
+    petal.style.width = (10 + Math.random() * 9) + "px";
+    petal.style.height = (14 + Math.random() * 12) + "px";
+
+    petal.style.animationDuration =
+      (7 + Math.random() * 8) + "s";
+
+    petal.style.animationDelay =
+      (Math.random() * 12) + "s";
+
+    petalContainer.appendChild(petal);
+
+  }
+
+}
