@@ -164,3 +164,56 @@ if (
   }
 
 }
+
+
+
+
+/* ==================================
+   WEDDING WEBSITE SCROLL ANIMATION
+================================== */
+
+const sectionsToReveal = document.querySelectorAll(
+  ".section, .footer"
+);
+
+// Prepare sections for animation
+sectionsToReveal.forEach((section) => {
+  section.classList.add("scroll-reveal");
+});
+
+// Reveal sections when they enter the screen
+if ("IntersectionObserver" in window) {
+
+  const scrollObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("revealed");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  sectionsToReveal.forEach((section) => {
+    scrollObserver.observe(section);
+  });
+
+} else {
+
+  // Fallback for older browsers
+  sectionsToReveal.forEach((section) => {
+    section.classList.add("revealed");
+  });
+
+}
