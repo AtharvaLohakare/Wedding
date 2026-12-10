@@ -7,9 +7,14 @@ const musicButton = document.getElementById("musicButton");
 
 const backToTop = document.getElementById("backToTop");
 
+document.documentElement.classList.add("welcome-active");
+document.body.classList.add("welcome-active");
 
 // Open invitation
 openInvitation.addEventListener("click", async () => {
+
+  document.documentElement.classList.remove("welcome-active");
+document.body.classList.remove("welcome-active");
 
   welcomeScreen.classList.add("hide");
 
@@ -235,8 +240,8 @@ window.addEventListener("load", () => {
   setTimeout(() => {
     if (!userScrolled && window.scrollY < 5) {
       const start = window.scrollY;
-      const distance = 70;
-      const duration = 3000;
+      const distance = 700;
+      const duration = 6000;
       const startTime = performance.now();
 
       function gentleScroll(currentTime) {

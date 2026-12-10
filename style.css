@@ -1032,3 +1032,13 @@ button {
   font-weight: 600;
   letter-spacing: 1px;
 }
+
+
+
+
+html.welcome-active,
+body.welcome-active {
+  overflow: hidden !important;
+  height: 100%;
+  overscroll-behavior: none;
+}
