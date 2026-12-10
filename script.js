@@ -217,3 +217,46 @@ if ("IntersectionObserver" in window) {
   });
 
 }
+
+
+
+// Very gentle automatic scroll hint
+window.addEventListener("load", () => {
+  let userScrolled = false;
+
+  const stopAutoScroll = () => {
+    userScrolled = true;
+    window.removeEventListener("scroll", stopAutoScroll);
+  };
+
+  window.addEventListener("wheel", stopAutoScroll, { once: true });
+  window.addEventListener("touchmove", stopAutoScroll, { once: true });
+
+  setTimeout(() => {
+    if (!userScrolled && window.scrollY < 5) {
+      const start = window.scrollY;
+      const distance = 70;
+      const duration = 3000;
+      const startTime = performance.now();
+
+      function gentleScroll(currentTime) {
+        if (userScrolled) return;
+
+        const progress = Math.min(
+          (currentTime - startTime) / duration,
+          1
+        );
+
+        const ease = progress * progress * (3 - 2 * progress);
+
+        window.scrollTo(0, start + distance * ease);
+
+        if (progress < 1) {
+          requestAnimationFrame(gentleScroll);
+        }
+      }
+
+      requestAnimationFrame(gentleScroll);
+    }
+  }, 5500);
+});
