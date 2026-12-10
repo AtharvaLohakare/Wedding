@@ -17,6 +17,7 @@ openInvitation.addEventListener("click", async () => {
 document.body.classList.remove("welcome-active");
 
   welcomeScreen.classList.add("hide");
+  startScrollHint();
 
   // Start music after the guest clicks
   try {
@@ -226,12 +227,12 @@ if ("IntersectionObserver" in window) {
 
 
 // Very gentle automatic scroll hint
-window.addEventListener("load", () => {
+// Gentle scroll hint after opening invitation
+function startScrollHint() {
   let userScrolled = false;
 
   const stopAutoScroll = () => {
     userScrolled = true;
-    window.removeEventListener("scroll", stopAutoScroll);
   };
 
   window.addEventListener("wheel", stopAutoScroll, { once: true });
@@ -240,8 +241,8 @@ window.addEventListener("load", () => {
   setTimeout(() => {
     if (!userScrolled && window.scrollY < 5) {
       const start = window.scrollY;
-      const distance = 700;
-      const duration = 6000;
+      const distance = 50;
+      const duration = 3500;
       const startTime = performance.now();
 
       function gentleScroll(currentTime) {
@@ -264,4 +265,4 @@ window.addEventListener("load", () => {
       requestAnimationFrame(gentleScroll);
     }
   }, 5500);
-});
+}
