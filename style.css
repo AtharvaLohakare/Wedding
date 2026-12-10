@@ -973,3 +973,62 @@ button {
     transition: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Meera's personal Marathi invitation note */
+
+.meera-note {
+  margin: 28px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(198, 168, 117, 0.4);
+  text-align: center;
+}
+
+.meera-note p {
+  color: var(--sage-dark);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.meera-note span {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold-dark);
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+
+
+
+
+
+
+.wedding-time {
+  margin: 12px auto !important;
+  color: var(--gold-dark) !important;
+  font-family: var(--display);
+  font-size: 18px !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
