@@ -1991,20 +1991,68 @@ body.welcome-active {
 
 
 
+/* =====================================
+   RESPONSIVE GANPATI IMAGE
+   First envelope screen only
+===================================== */
 
-/* Ganpati image on first envelope flap */
 .envelope-top .ganesh-emblem {
   position: absolute;
-  top: 5%;
+
+  /* Center horizontally on the flap */
   left: 50%;
+  top: 6%;
   transform: translateX(-50%);
 
-  width: clamp(75px, 20vw, 125px);
+  /* Responsive dimensions */
+  width: clamp(64px, 16%, 115px);
   height: auto;
+  max-height: 45%;
 
   object-fit: contain;
-  display: block;
+  object-position: center;
 
+  display: block;
   z-index: 2;
-  filter: drop-shadow(0 2px 3px rgba(65, 48, 25, 0.2));
+
+  /* Subtle shadow */
+  filter: drop-shadow(
+    0 2px 3px rgba(65, 48, 25, 0.20)
+  );
+}
+
+/* Small mobile phones */
+@media (max-width: 380px) {
+  .envelope-top .ganesh-emblem {
+    width: 62px;
+    top: 5%;
+    max-height: 43%;
+  }
+}
+
+/* Standard mobile phones */
+@media (min-width: 381px) and (max-width: 600px) {
+  .envelope-top .ganesh-emblem {
+    width: 72px;
+    top: 5%;
+    max-height: 44%;
+  }
+}
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .envelope-top .ganesh-emblem {
+    width: 95px;
+    top: 6%;
+    max-height: 45%;
+  }
+}
+
+/* Desktop and large screens */
+@media (min-width: 1025px) {
+  .envelope-top .ganesh-emblem {
+    width: 115px;
+    top: 6%;
+    max-height: 45%;
+  }
 }
