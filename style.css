@@ -1346,3 +1346,94 @@ body.welcome-active {
     width: min(70vw, 400px);
   }
 }
+
+
+
+
+
+
+
+/* Realistic botanical corner decorations */
+.envelope-screen::before,
+.envelope-screen::after {
+  content: none !important;
+}
+
+.flower {
+  display: none;
+}
+
+.floral-corner {
+  position: absolute;
+  z-index: 8;
+  width: 43%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.floral-top {
+  top: -2%;
+  left: -2%;
+}
+
+.floral-bottom {
+  right: -2%;
+  bottom: -2%;
+  transform: rotate(180deg);
+}
+
+/* Keep the invitation wording elegant and readable */
+.envelope-content {
+  z-index: 10;
+  left: 7%;
+  width: 86%;
+  bottom: 5%;
+}
+
+.envelope-label {
+  color: #927039;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.luxury-envelope h1 {
+  color: #55552f;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(38px, 7vw, 58px);
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+.luxury-envelope h1 span {
+  color: #b58a43;
+}
+
+.envelope-date {
+  color: #65502b;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 3px;
+}
+
+.envelope-hint {
+  color: #88795e;
+}
+
+.tap-to-open {
+  color: #927039;
+}
+
+@media (max-width: 480px) {
+  .floral-corner {
+    width: 48%;
+  }
+
+  .envelope-content {
+    bottom: 4%;
+  }
+
+  .envelope-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
