@@ -1048,46 +1048,107 @@ body.welcome-active {
 
 
 
-/* ==========================================
-   FIRST PAGE - NAMRATA & SHREYAS ENVELOPE
-   Uses the existing website colour palette
-========================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================
+   NAMRATA & SHREYAS - RESPONSIVE ENVELOPE
+   Single unified layout
+============================================ */
 
 .envelope-screen {
   position: fixed;
   inset: 0;
   z-index: 2000;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 24px;
-  padding: 24px 16px;
+  justify-content: center;
+
+  gap: clamp(8px, 2vh, 18px);
+  padding:
+    max(14px, env(safe-area-inset-top))
+    14px
+    max(14px, env(safe-area-inset-bottom));
+
   overflow: hidden;
+  box-sizing: border-box;
 
   background:
     radial-gradient(
       circle at 12% 12%,
-      rgba(234, 210, 208, .65),
+      rgba(234, 210, 208, .55),
       transparent 38%
     ),
     radial-gradient(
       circle at 90% 88%,
-      rgba(220, 230, 220, .8),
+      rgba(220, 230, 220, .75),
       transparent 42%
     ),
     var(--ivory);
 
-  transition:
-    opacity .9s ease,
-    visibility .9s ease;
+  transition: opacity .9s ease, visibility .9s ease;
 }
 
-/* Soft decorative frame */
 .envelope-screen::before {
   content: "";
   position: absolute;
-  inset: 15px;
+  inset: 12px;
   border: 1px solid rgba(198, 168, 117, .38);
   pointer-events: none;
 }
@@ -1095,38 +1156,53 @@ body.welcome-active {
 .envelope-screen::after {
   content: "✧";
   position: absolute;
-  top: 8%;
-  right: 10%;
+  top: 7%;
+  right: 8%;
   color: rgba(198, 168, 117, .45);
-  font-size: 32px;
+  font-size: 30px;
   pointer-events: none;
 }
 
-/* Main envelope */
+/* ============================================
+   ENVELOPE SIZE
+============================================ */
+
 .luxury-envelope {
   position: relative;
   isolation: isolate;
-  width: min(88vw, 510px);
+
+  width: min(88vw, 500px);
   aspect-ratio: 1.16 / 1;
-  flex-shrink: 0;
+
+  /* Fit within available viewport height */
+  max-height: calc(100dvh - 100px);
+
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: auto;
+
   overflow: hidden;
+  box-sizing: border-box;
 
   border: 1px solid var(--gold);
   outline: 1px solid rgba(198, 168, 117, .3);
-  outline-offset: 5px;
+  outline-offset: 4px;
 
   background: var(--cream);
 
   box-shadow:
-    0 24px 55px rgba(85, 75, 80, .17),
-    0 6px 18px rgba(85, 75, 80, .09);
+    0 20px 45px rgba(85, 75, 80, .16),
+    0 5px 15px rgba(85, 75, 80, .08);
 
   cursor: pointer;
   text-align: center;
   transform-style: preserve-3d;
 }
 
-/* Ivory paper body */
+/* ============================================
+   ENVELOPE PAPER
+============================================ */
+
 .envelope-body {
   position: absolute;
   inset: 0;
@@ -1145,16 +1221,18 @@ body.welcome-active {
     );
 }
 
-/* Gold inner border */
 .envelope-body::after {
   content: "";
   position: absolute;
-  inset: 10px;
+  inset: 9px;
   border: 1px solid rgba(198, 168, 117, .38);
   pointer-events: none;
 }
 
-/* Sage green envelope flap */
+/* ============================================
+   SAGE GREEN FLAP
+============================================ */
+
 .envelope-top {
   position: absolute;
   top: 0;
@@ -1162,7 +1240,7 @@ body.welcome-active {
   z-index: 5;
 
   width: 100%;
-  height: 56%;
+  height: 54%;
 
   clip-path: polygon(
     0 0,
@@ -1193,11 +1271,9 @@ body.welcome-active {
     0 5px 5px rgba(85, 75, 80, .16)
   );
 
-  transition:
-    transform 1.35s cubic-bezier(.65, 0, .35, 1);
+  transition: transform 1.3s cubic-bezier(.65, 0, .35, 1);
 }
 
-/* Gold detail on flap */
 .envelope-top::after {
   content: "";
   position: absolute;
@@ -1206,30 +1282,35 @@ body.welcome-active {
   pointer-events: none;
 }
 
-/* Om symbol */
+/* Ganesh emblem */
 .ganesh-emblem {
   position: absolute;
-  top: 12%;
+  top: 9%;
   left: 50%;
   transform: translateX(-50%);
 
   color: #f8e8c4;
   font-family: var(--serif);
-  font-size: clamp(48px, 9vw, 68px);
+  font-size: clamp(32px, 8vw, 62px);
 
   text-shadow:
     0 2px 3px rgba(85, 75, 80, .35),
     0 0 12px rgba(255,255,255,.4);
 }
 
-/* Floral artwork */
+/* ============================================
+   REALISTIC FLOWER IMAGES
+============================================ */
+
 .floral-corner {
   position: absolute;
   z-index: 8;
-  width: 43%;
-  height: auto;
-  object-fit: contain;
 
+  width: 36%;
+  max-width: 190px;
+  height: auto;
+
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
 
@@ -1239,25 +1320,28 @@ body.welcome-active {
 }
 
 .floral-top {
-  top: -2%;
-  left: -2%;
+  top: 0;
+  left: 0;
 }
 
 .floral-bottom {
-  right: -2%;
-  bottom: -2%;
+  right: 0;
+  bottom: 0;
   transform: rotate(180deg);
 }
 
-/* Wax seal */
+/* ============================================
+   WAX SEAL
+============================================ */
+
 .wax-seal {
   position: absolute;
   z-index: 9;
 
-  top: 48%;
+  top: 46%;
   left: 50%;
 
-  width: clamp(65px, 14vw, 86px);
+  width: clamp(48px, 12vw, 76px);
   aspect-ratio: 1;
 
   display: flex;
@@ -1278,27 +1362,28 @@ body.welcome-active {
     );
 
   color: #fff5dc;
-  font-size: 35px;
+  font-size: clamp(25px, 6vw, 36px);
 
   box-shadow:
     0 4px 12px rgba(85, 75, 80, .24),
     inset 0 0 8px rgba(255,255,255,.3);
 
-  transition:
-    opacity .4s ease,
-    transform .5s ease;
+  transition: opacity .4s ease, transform .5s ease;
 }
 
-/* Gold tassel */
+/* ============================================
+   TASSEL
+============================================ */
+
 .gold-tassel {
   position: absolute;
   z-index: 4;
 
-  top: 53%;
+  top: 49%;
   left: 50%;
 
   width: 4px;
-  height: 35px;
+  height: 22px;
 
   transform: translateX(-50%);
 
@@ -1330,11 +1415,11 @@ body.welcome-active {
 .gold-tassel::after {
   content: "";
   position: absolute;
-  top: 32px;
-  left: -17px;
+  top: 20px;
+  left: -13px;
 
-  width: 38px;
-  height: 42px;
+  width: 30px;
+  height: 25px;
 
   background: repeating-linear-gradient(
     90deg,
@@ -1350,34 +1435,57 @@ body.welcome-active {
   );
 }
 
-/* Invitation text */
+/* ============================================
+   INVITATION CONTENT
+============================================ */
+
 .envelope-content {
   position: absolute;
   z-index: 10;
 
-  top: 62%;
-  left: 6%;
-  width: 88%;
+  /* Keep text in the lower half of envelope */
+  top: 61%;
+  bottom: 3%;
+  left: 5%;
+  width: 90%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
   text-align: center;
+  overflow: hidden;
 }
 
+/* Family blessing */
 .envelope-label {
+  width: 100%;
+  margin: 0 0 5px;
+
   color: var(--gold-dark);
   font-family: var(--sans);
-  font-size: clamp(7px, 1.5vw, 9px);
+
+  font-size: clamp(6px, 1.5vw, 9px);
   font-weight: 500;
-  letter-spacing: 1.8px;
+
+  letter-spacing: clamp(.5px, .2vw, 1.5px);
+  line-height: 1.4;
 }
 
+/* Couple names */
 .luxury-envelope h1 {
-  margin: 8px 0 4px;
+  width: 100%;
+  margin: 3px 0;
 
   color: var(--sage-dark);
   font-family: var(--script);
-  font-size: clamp(38px, 7.5vw, 59px);
+
+  font-size: clamp(27px, 7.5vw, 53px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
+
+  white-space: nowrap;
 }
 
 .luxury-envelope h1 span {
@@ -1385,53 +1493,60 @@ body.welcome-active {
   font-size: .8em;
 }
 
+/* Decorative divider */
 .envelope-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 
-  margin: 5px auto;
+  margin: 3px auto;
   color: var(--gold);
 }
 
 .envelope-divider span {
-  width: 42px;
+  width: clamp(20px, 7vw, 42px);
   height: 1px;
   background: var(--gold);
 }
 
 .envelope-divider i {
-  font-size: 15px;
+  font-size: 14px;
   font-style: normal;
 }
 
+/* Date */
 .envelope-date {
-  margin-top: 5px;
+  margin: 3px 0 0;
 
   color: var(--text);
   font-family: var(--display);
-  font-size: clamp(10px, 2vw, 14px);
-  letter-spacing: 3px;
+
+  font-size: clamp(9px, 2vw, 14px);
+  letter-spacing: clamp(1px, .4vw, 3px);
+  line-height: 1.4;
 }
 
+/* Short invitation line */
 .envelope-hint {
-  margin-top: 6px;
+  margin: 4px 0 0;
 
   color: var(--muted);
   font-family: var(--serif);
-  font-size: 15px;
+
+  font-size: clamp(10px, 2.5vw, 14px);
   font-style: italic;
+  line-height: 1.3;
 }
 
-/* Tap button */
+/* Tap to open */
 .tap-to-open {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
 
-  margin-top: 8px;
-  padding: 4px 12px;
+  margin-top: 4px;
+  padding: 3px 10px;
 
   border: 0;
   background: transparent;
@@ -1440,30 +1555,39 @@ body.welcome-active {
   font-family: var(--sans);
   font-size: 8px;
   font-weight: 500;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 
   animation: envelopePulse 2s infinite;
   cursor: pointer;
 }
 
 .tap-to-open span {
-  margin-top: 2px;
-  font-size: 17px;
+  margin-top: 1px;
+  font-size: 15px;
 }
 
-/* Small footer below envelope */
+/* Footer */
 .envelope-bottom-note {
   position: relative;
   z-index: 2;
 
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+
   color: var(--gold-dark);
   font-family: var(--sans);
-  font-size: 8px;
-  letter-spacing: 3px;
+
+  font-size: clamp(6px, 1.5vw, 8px);
+  letter-spacing: 1.5px;
+  line-height: 1.5;
   text-align: center;
 }
 
-/* Opening animation */
+/* ============================================
+   OPENING ANIMATION
+============================================ */
+
 .luxury-envelope.opening .envelope-top {
   transform: rotateX(180deg);
 }
@@ -1499,300 +1623,19 @@ body.welcome-active {
 
   50% {
     opacity: 1;
-    transform: translateY(4px);
+    transform: translateY(3px);
   }
 }
 
-/* Fade away to the existing welcome page */
 .envelope-screen.envelope-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* Mobile layout */
-@media (max-width: 480px) {
-  .envelope-screen {
-    gap: 20px;
-    padding: 20px 10px;
-  }
-
-  .luxury-envelope {
-    width: min(94vw, 410px);
-    aspect-ratio: 1.02 / 1;
-  }
-
-  .floral-corner {
-    width: 45%;
-  }
-
-  .envelope-content {
-    top: 61%;
-  }
-
-  .envelope-label {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
-  .luxury-envelope h1 {
-    font-size: clamp(35px, 9vw, 46px);
-  }
-
-  .envelope-date {
-    letter-spacing: 2px;
-  }
-
-  .envelope-hint {
-    font-size: 13px;
-  }
-
-  .tap-to-open {
-    margin-top: 5px;
-  }
-}
-
-/* Very short screens */
-@media (max-height: 600px) {
-  .envelope-screen {
-    gap: 12px;
-    overflow-y: auto;
-  }
-
-  .luxury-envelope {
-    width: min(70vh, 430px);
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .luxury-envelope,
-  .envelope-top,
-  .wax-seal,
-  .envelope-screen {
-    animation: none !important;
-    transition-duration: .01ms !important;
-  }
-
-  .tap-to-open {
-    animation: none;
-  }
-}
-
-
-
-
-/* =========================================
-   FINAL RESPONSIVE ENVELOPE FIX
-   Desktop / Tablet / Mobile
-========================================= */
-
-/* Full-screen first page */
-.envelope-screen {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  box-sizing: border-box;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  gap: clamp(8px, 2vh, 20px);
-  padding:
-    max(14px, env(safe-area-inset-top))
-    14px
-    max(14px, env(safe-area-inset-bottom));
-
-  overflow: hidden;
-}
-
-/* Envelope automatically fits both screen width and height */
-.luxury-envelope {
-  position: relative;
-
-  width: min(
-    90vw,
-    510px,
-    calc(66dvh * 1.16)
-  );
-
-  height: auto;
-  aspect-ratio: 1.16 / 1;
-
-  min-height: 0;
-  max-height: 66dvh;
-
-  flex: 0 1 auto;
-  flex-shrink: 1;
-
-  margin: 0 auto;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* Paper body */
-.envelope-body {
-  position: absolute;
-  inset: 0;
-}
-
-/* Flap */
-.envelope-top {
-  height: 53%;
-  z-index: 5;
-}
-
-/* Emblem */
-.ganesh-emblem {
-  top: 9%;
-  font-size: clamp(30px, 7vw, 60px);
-}
-
-/* Seal */
-.wax-seal {
-  top: 46%;
-  width: clamp(48px, 12vw, 78px);
-}
-
-/* Tassel: shorter to avoid covering the names */
-.gold-tassel {
-  top: 49%;
-  height: 18px;
-}
-
-.gold-tassel::after {
-  top: 17px;
-  height: 24px;
-  left: -13px;
-  width: 30px;
-}
-
-/* Floral artwork */
-.floral-corner {
-  width: 39%;
-  max-width: 210px;
-  height: auto;
-  object-fit: contain;
-}
-
-.floral-top {
-  top: -1%;
-  left: -1%;
-}
-
-.floral-bottom {
-  right: -1%;
-  bottom: -1%;
-}
-
-/* Text area */
-.envelope-content {
-  position: absolute;
-  z-index: 10;
-
-  top: 62%;
-  left: 5%;
-  width: 90%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  text-align: center;
-}
-
-/* Prevent default paragraph margins from breaking layout */
-.envelope-content p {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-/* Invitation heading */
-.luxury-envelope h1 {
-  width: 100%;
-  margin: 3px 0;
-
-  font-size: clamp(30px, 6.5vw, 55px);
-  line-height: 1.05;
-
-  white-space: normal;
-  overflow-wrap: normal;
-}
-
-/* Small family message */
-.envelope-label {
-  margin-top: 0;
-  margin-bottom: 2px;
-
-  font-size: clamp(6px, 1.4vw, 9px);
-  line-height: 1.4;
-  letter-spacing: clamp(.6px, .25vw, 1.7px);
-}
-
-/* Divider */
-.envelope-divider {
-  margin: 3px auto;
-  gap: 7px;
-}
-
-.envelope-divider span {
-  width: clamp(22px, 8vw, 42px);
-}
-
-/* Date */
-.envelope-date {
-  margin-top: 3px;
-  margin-bottom: 0;
-
-  font-size: clamp(9px, 2vw, 14px);
-  letter-spacing: clamp(1px, .45vw, 3px);
-  line-height: 1.3;
-}
-
-/* Subtitle */
-.envelope-hint {
-  margin-top: 4px;
-  margin-bottom: 0;
-
-  font-size: clamp(10px, 2.8vw, 14px);
-  line-height: 1.3;
-}
-
-/* Open invitation prompt */
-.tap-to-open {
-  margin-top: 3px;
-  padding: 2px 10px;
-
-  font-size: 8px;
-  line-height: 1.2;
-}
-
-.tap-to-open span {
-  font-size: 14px;
-  margin-top: 1px;
-}
-
-/* Footer */
-.envelope-bottom-note {
-  width: 100%;
-  max-width: 340px;
-
-  margin: 0;
-  padding: 0 8px;
-
-  font-size: clamp(6px, 1.7vw, 8px);
-  line-height: 1.5;
-  letter-spacing: clamp(1px, .35vw, 2.5px);
-}
-
-/* =========================================
-   MOBILE PHONES
-========================================= */
+/* ============================================
+   MOBILE
+============================================ */
 
 @media (max-width: 600px) {
 
@@ -1803,120 +1646,113 @@ body.welcome-active {
   }
 
   .luxury-envelope {
-    width: min(
-      92vw,
-      420px,
-      calc(61dvh * 1.02)
-    );
-
+    width: min(92vw, 420px);
     aspect-ratio: 1.02 / 1;
-    max-height: 61dvh;
+    max-height: calc(100dvh - 90px);
   }
 
   .envelope-top {
-    height: 50%;
+    height: 51%;
   }
 
   .ganesh-emblem {
-    font-size: clamp(32px, 9vw, 48px);
+    font-size: clamp(30px, 9vw, 46px);
+  }
+
+  .floral-corner {
+    width: 34%;
   }
 
   .wax-seal {
-    top: 45%;
-    width: clamp(48px, 14vw, 65px);
+    top: 44%;
+    width: clamp(46px, 13vw, 64px);
   }
 
   .gold-tassel {
-    top: 48%;
-    height: 13px;
+    top: 47%;
+    height: 15px;
   }
 
   .gold-tassel::after {
-    top: 12px;
-    height: 19px;
+    top: 14px;
+    height: 20px;
     width: 26px;
     left: -11px;
   }
 
-  .floral-corner {
-    width: 40%;
-  }
-
   .envelope-content {
-    top: 61%;
-    left: 5%;
-    width: 90%;
+    top: 60%;
+    bottom: 3%;
+    left: 4%;
+    width: 92%;
   }
 
   .luxury-envelope h1 {
-    font-size: clamp(29px, 8vw, 43px);
-    line-height: 1.08;
-    margin: 3px 0;
+    font-size: clamp(27px, 7.8vw, 43px);
   }
 
   .envelope-label {
-    font-size: clamp(6px, 1.7vw, 8px);
-    letter-spacing: .8px;
+    font-size: clamp(6px, 1.6vw, 8px);
+    letter-spacing: .7px;
   }
 
   .envelope-date {
-    font-size: clamp(9px, 2.6vw, 12px);
-    letter-spacing: 1.5px;
+    font-size: clamp(9px, 2.5vw, 12px);
+    letter-spacing: 1.4px;
   }
 
   .envelope-hint {
-    font-size: clamp(10px, 3vw, 13px);
+    font-size: clamp(10px, 2.8vw, 13px);
   }
 
   .tap-to-open {
     margin-top: 3px;
   }
-
-  .envelope-bottom-note {
-    font-size: 7px;
-    letter-spacing: 1.3px;
-  }
 }
 
-/* =========================================
+/* ============================================
    VERY SMALL PHONES
-========================================= */
+============================================ */
 
 @media (max-width: 360px) {
 
   .luxury-envelope {
-    width: min(94vw, calc(58dvh * 1.02));
+    width: 94vw;
+    aspect-ratio: 1 / 1;
   }
 
   .envelope-content {
     top: 59%;
+    bottom: 2%;
   }
 
   .luxury-envelope h1 {
-    font-size: 28px;
+    font-size: clamp(25px, 7.5vw, 29px);
   }
 
   .envelope-label {
     font-size: 6px;
-    letter-spacing: .5px;
+    letter-spacing: .4px;
+  }
+
+  .envelope-date {
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
   .envelope-hint {
     font-size: 10px;
   }
 
-  .envelope-divider {
-    margin: 2px auto;
-  }
-
-  .envelope-date {
-    font-size: 9px;
+  .tap-to-open {
+    font-size: 7px;
+    margin-top: 2px;
   }
 }
 
-/* =========================================
-   LANDSCAPE PHONES
-========================================= */
+/* ============================================
+   LANDSCAPE MOBILE
+============================================ */
 
 @media (max-height: 500px) and (orientation: landscape) {
 
@@ -1927,20 +1763,24 @@ body.welcome-active {
   }
 
   .luxury-envelope {
-    width: min(68vw, calc(72dvh * 1.16), 390px);
+    width: min(65vw, 350px);
     aspect-ratio: 1.16 / 1;
-    max-height: 72dvh;
+    flex-shrink: 0;
   }
 
   .envelope-content {
-    top: 61%;
+    top: 60%;
+    bottom: 2%;
   }
 
   .luxury-envelope h1 {
-    font-size: clamp(25px, 5vh, 38px);
+    font-size: clamp(23px, 5vh, 34px);
   }
 
-  .envelope-label,
+  .envelope-label {
+    font-size: 6px;
+  }
+
   .envelope-hint {
     font-size: 9px;
   }
@@ -1950,24 +1790,20 @@ body.welcome-active {
   }
 }
 
-/* =========================================
-   TABLETS AND LARGE SCREENS
-========================================= */
+/* ============================================
+   ACCESSIBILITY
+============================================ */
 
-@media (min-width: 601px) and (min-height: 700px) {
-
-  .luxury-envelope {
-    width: min(82vw, 510px, calc(66dvh * 1.16));
-  }
-
-  .envelope-content {
-    top: 62%;
-  }
-}
-
-/* Keep content usable with reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
   .tap-to-open {
     animation: none !important;
+  }
+
+  .luxury-envelope,
+  .envelope-top,
+  .wax-seal,
+  .envelope-screen {
+    transition-duration: .01ms !important;
   }
 }
