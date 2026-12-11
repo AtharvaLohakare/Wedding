@@ -281,46 +281,34 @@ function startScrollHint() {
 
 // ==========================================
 // FIRST SCREEN: ENVELOPE TO EXISTING INVITATION
-// ==========================================
+// =======
+/* ==========================================
+   ENVELOPE OPENING - SHOW EXISTING WELCOME
+========================================== */
 
 const envelopeScreen = document.getElementById("envelopeScreen");
 const luxuryEnvelope = document.getElementById("luxuryEnvelope");
 
 if (envelopeScreen && luxuryEnvelope) {
 
-  // Clicking anywhere on the envelope
-  // reveals your EXISTING welcome screen.
-
-  luxuryEnvelope.addEventListener("click", function() {
-
-    envelopeScreen.classList.add("envelope-hidden");
-
-    // Remove the first screen after its fade-out.
-    setTimeout(function() {
-
-      envelopeScreen.style.display = "none";
-
-    }, 950);
-
-  });
-
-}
-
-
-
-
-if (envelopeScreen && luxuryEnvelope) {
   luxuryEnvelope.addEventListener("click", function () {
-    if (luxuryEnvelope.classList.contains("opening")) return;
+
+    if (luxuryEnvelope.classList.contains("opening")) {
+      return;
+    }
 
     luxuryEnvelope.classList.add("opening");
 
+    // Fade away after the flap opens
     setTimeout(function () {
       envelopeScreen.classList.add("envelope-hidden");
-    }, 1100);
+    }, 1150);
 
+    // Reveal the existing welcome screen
     setTimeout(function () {
       envelopeScreen.style.display = "none";
     }, 2100);
+
   });
+
 }

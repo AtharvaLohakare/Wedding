@@ -1048,328 +1048,194 @@ body.welcome-active {
 
 
 
-/* =================================
-   FINAL LUXURY ENVELOPE DESIGN
-================================= */
+/* ==========================================
+   FIRST PAGE - NAMRATA & SHREYAS ENVELOPE
+   Uses the existing website colour palette
+========================================== */
 
 .envelope-screen {
   position: fixed;
   inset: 0;
   z-index: 2000;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: 20px;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 16px;
   overflow: hidden;
+
   background:
-    radial-gradient(ellipse at 20% 15%, #fffdf4, transparent 40%),
-    radial-gradient(ellipse at 85% 85%, #dfd0aa, transparent 45%),
-    linear-gradient(135deg, #eee2c9, #fff8e9, #e6d6b6);
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(234, 210, 208, .65),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 90% 88%,
+      rgba(220, 230, 220, .8),
+      transparent 42%
+    ),
+    var(--ivory);
+
+  transition:
+    opacity .9s ease,
+    visibility .9s ease;
 }
 
-/* Compact landscape invitation */
+/* Soft decorative frame */
+.envelope-screen::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(198, 168, 117, .38);
+  pointer-events: none;
+}
+
+.envelope-screen::after {
+  content: "✧";
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  color: rgba(198, 168, 117, .45);
+  font-size: 32px;
+  pointer-events: none;
+}
+
+/* Main envelope */
 .luxury-envelope {
   position: relative;
   isolation: isolate;
   width: min(88vw, 510px);
-  height: auto;
-  min-height: 0;
   aspect-ratio: 1.16 / 1;
-  margin: auto;
-  padding: 0;
+  flex-shrink: 0;
   overflow: hidden;
-  box-sizing: border-box;
-  border: 2px solid #bd9654;
-  outline: 1px solid #fff1ce;
-  outline-offset: -8px;
-  background:
-    radial-gradient(ellipse at 15% 80%, #fffdf4, transparent 60%),
-    linear-gradient(145deg, #fff8e9, #efdfc1);
+
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(198, 168, 117, .3);
+  outline-offset: 5px;
+
+  background: var(--cream);
+
   box-shadow:
-    0 20px 55px rgba(81, 60, 29, .28),
-    inset 0 0 30px rgba(180, 143, 76, .12);
+    0 24px 55px rgba(85, 75, 80, .17),
+    0 6px 18px rgba(85, 75, 80, .09);
+
   cursor: pointer;
   text-align: center;
   transform-style: preserve-3d;
 }
 
-/* Sage-green envelope flap */
+/* Ivory paper body */
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255,255,255,.75),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #fffdfa,
+      var(--cream)
+    );
+}
+
+/* Gold inner border */
+.envelope-body::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(198, 168, 117, .38);
+  pointer-events: none;
+}
+
+/* Sage green envelope flap */
 .envelope-top {
   position: absolute;
-  z-index: 5;
   top: 0;
   left: 0;
+  z-index: 5;
+
   width: 100%;
-  height: 54%;
+  height: 56%;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 47%,
+    50% 100%,
+    0 47%
+  );
+
   transform-origin: top center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 48%, 50% 100%, 0 48%);
+
   background:
     repeating-linear-gradient(
       135deg,
-      rgba(255,255,255,.05) 0 2px,
-      transparent 2px 7px
+      rgba(255,255,255,.035) 0 2px,
+      transparent 2px 8px
     ),
-    linear-gradient(145deg, #c9c9a8, #929675 75%, #b8b894);
-  filter: drop-shadow(0 5px 5px rgba(80, 60, 25, .25));
-  transition: transform 1.3s cubic-bezier(.65, 0, .35, 1);
+    linear-gradient(
+      145deg,
+      #dce6dc,
+      #aebfae 60%,
+      #718575
+    );
+
+  filter: drop-shadow(
+    0 5px 5px rgba(85, 75, 80, .16)
+  );
+
+  transition:
+    transform 1.35s cubic-bezier(.65, 0, .35, 1);
 }
 
-/* Gold edging */
+/* Gold detail on flap */
 .envelope-top::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-bottom: 2px solid #d5ad63;
+  border-bottom: 2px solid var(--gold);
   pointer-events: none;
 }
 
-/* Ganesh emblem */
+/* Om symbol */
 .ganesh-emblem {
   position: absolute;
-  z-index: 6;
-  top: 10%;
+  top: 12%;
   left: 50%;
   transform: translateX(-50%);
-  color: #ffe3a5;
+
+  color: #f8e8c4;
+  font-family: var(--serif);
   font-size: clamp(48px, 9vw, 68px);
-  text-shadow: 0 2px 4px #75501e, 0 0 10px #fff0bc;
+
+  text-shadow:
+    0 2px 3px rgba(85, 75, 80, .35),
+    0 0 12px rgba(255,255,255,.4);
 }
 
-/* Gold wax seal */
-.wax-seal {
-  position: absolute;
-  z-index: 7;
-  top: 47%;
-  left: 50%;
-  width: clamp(68px, 14vw, 88px);
-  height: clamp(68px, 14vw, 88px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%);
-  border: 5px double #f4d18a;
-  border-radius: 50%;
-  color: #fff0c2;
-  font-size: clamp(30px, 6vw, 42px);
-  background: radial-gradient(circle, #e0b65f 0 55%, #98682b 58% 72%, #d5aa5b 74%);
-  box-shadow: 0 5px 15px rgba(82,54,18,.35);
-}
-
-/* Hanging gold tassel */
-.gold-tassel {
-  position: absolute;
-  z-index: 4;
-  top: 54%;
-  left: 50%;
-  width: 4px;
-  height: 38px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #936324, #f0c56c, #a16e2c);
-}
-
-.gold-tassel::after {
-  content: "";
-  position: absolute;
-  top: 34px;
-  left: -19px;
-  width: 42px;
-  height: 38px;
-  background: repeating-linear-gradient(
-    90deg,
-    #9a6928 0 2px,
-    #e3b45b 2px 4px
-  );
-  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-}
-
-/* Floral corner decorations */
-.flower {
-  position: absolute;
-  z-index: 8;
-  color: #fff9e8;
-  font-size: clamp(24px, 5vw, 38px);
-  line-height: 1.3;
-  text-shadow: 0 2px 4px rgba(80,60,30,.3);
-  pointer-events: none;
-}
-
-.flower-top-left {
-  top: 2%;
-  left: 2%;
-  transform: rotate(-25deg);
-}
-
-.flower-bottom-right {
-  right: 2%;
-  bottom: 2%;
-  transform: rotate(25deg);
-}
-
-/* Invitation wording */
-.envelope-content {
-  position: absolute;
-  z-index: 9;
-  left: 5%;
-  bottom: 5%;
-  width: 90%;
-  text-align: center;
-}
-
-.envelope-label {
-  color: #927039;
-  font-family: "Poppins", sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.luxury-envelope h1 {
-  margin: 7px 0;
-  color: #55552f;
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(36px, 7vw, 58px);
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-.luxury-envelope h1 span {
-  color: #bd9146;
-}
-
-.envelope-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: #b58a43;
-  font-size: 17px;
-}
-
-.envelope-divider span {
-  width: 48px;
-  height: 1px;
-  background: #b58a43;
-}
-
-.envelope-date {
-  margin-top: 7px;
-  color: #65502b;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(11px, 2.5vw, 15px);
-  letter-spacing: 3px;
-}
-
-.envelope-hint {
-  margin-top: 6px;
-  color: #88795e;
-  font-size: 10px;
-}
-
-.tap-to-open {
-  margin-top: 10px;
-  color: #927039;
-  font-family: "Poppins", sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  animation: envelopePulse 2s infinite;
-}
-
-.tap-to-open span {
-  display: block;
-  margin-top: 3px;
-  font-size: 17px;
-}
-
-/* Flap-opening animation */
-.luxury-envelope.opening .envelope-top {
-  transform: rotateX(180deg);
-}
-
-.luxury-envelope.opening .wax-seal {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(.5);
-  transition: opacity .4s ease, transform .5s ease;
-}
-
-.luxury-envelope.opening {
-  animation: envelopeLift 1.5s ease forwards;
-}
-
-@keyframes envelopeLift {
-  50% { transform: translateY(-8px) scale(1.02); }
-  100% { transform: translateY(12px) scale(.96); }
-}
-
-@keyframes envelopePulse {
-  50% { opacity: 1; transform: translateY(4px); }
-}
-
-.envelope-screen.envelope-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .9s ease, visibility .9s ease;
-}
-
-/* Mobile adjustment */
-@media (max-width: 480px) {
-  .luxury-envelope {
-    width: min(94vw, 410px);
-    aspect-ratio: 1.02 / 1;
-  }
-
-  .envelope-content {
-    bottom: 4%;
-  }
-
-  .luxury-envelope h1 {
-    font-size: clamp(34px, 9vw, 46px);
-  }
-
-  .envelope-date {
-    letter-spacing: 2px;
-  }
-
-  .flower {
-    font-size: 25px;
-  }
-}
-
-/* Short screens */
-@media (max-height: 520px) {
-  .envelope-screen {
-    overflow-y: auto;
-  }
-
-  .luxury-envelope {
-    width: min(70vw, 400px);
-  }
-}
-
-
-
-
-
-
-
-/* Realistic botanical corner decorations */
-.envelope-screen::before,
-.envelope-screen::after {
-  content: none !important;
-}
-
-.flower {
-  display: none;
-}
-
+/* Floral artwork */
 .floral-corner {
   position: absolute;
   z-index: 8;
   width: 43%;
   height: auto;
+  object-fit: contain;
+
   pointer-events: none;
   user-select: none;
+
+  filter: drop-shadow(
+    0 3px 5px rgba(85, 75, 80, .12)
+  );
 }
 
 .floral-top {
@@ -1383,57 +1249,332 @@ body.welcome-active {
   transform: rotate(180deg);
 }
 
-/* Keep the invitation wording elegant and readable */
+/* Wax seal */
+.wax-seal {
+  position: absolute;
+  z-index: 9;
+
+  top: 48%;
+  left: 50%;
+
+  width: clamp(65px, 14vw, 86px);
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+
+  border: 4px double #f4dfb4;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #d8b47a 0 55%,
+      #a88a59 58% 73%,
+      #c6a875 76%
+    );
+
+  color: #fff5dc;
+  font-size: 35px;
+
+  box-shadow:
+    0 4px 12px rgba(85, 75, 80, .24),
+    inset 0 0 8px rgba(255,255,255,.3);
+
+  transition:
+    opacity .4s ease,
+    transform .5s ease;
+}
+
+/* Gold tassel */
+.gold-tassel {
+  position: absolute;
+  z-index: 4;
+
+  top: 53%;
+  left: 50%;
+
+  width: 4px;
+  height: 35px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    90deg,
+    #a88a59,
+    #f1d59b,
+    #a88a59
+  );
+}
+
+.gold-tassel::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #f4dfb4,
+    #a88a59
+  );
+}
+
+.gold-tassel::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: -17px;
+
+  width: 38px;
+  height: 42px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #a88a59 0 2px,
+    #e5c58a 2px 4px
+  );
+
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Invitation text */
 .envelope-content {
+  position: absolute;
   z-index: 10;
-  left: 7%;
-  width: 86%;
-  bottom: 5%;
+
+  top: 62%;
+  left: 6%;
+  width: 88%;
+
+  text-align: center;
 }
 
 .envelope-label {
-  color: #927039;
-  font-size: 9px;
+  color: var(--gold-dark);
+  font-family: var(--sans);
+  font-size: clamp(7px, 1.5vw, 9px);
+  font-weight: 500;
   letter-spacing: 1.8px;
 }
 
 .luxury-envelope h1 {
-  color: #55552f;
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(38px, 7vw, 58px);
+  margin: 8px 0 4px;
+
+  color: var(--sage-dark);
+  font-family: var(--script);
+  font-size: clamp(38px, 7.5vw, 59px);
+  font-weight: 400;
   line-height: 1.1;
-  margin: 8px 0;
 }
 
 .luxury-envelope h1 span {
-  color: #b58a43;
+  color: var(--gold);
+  font-size: .8em;
+}
+
+.envelope-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 5px auto;
+  color: var(--gold);
+}
+
+.envelope-divider span {
+  width: 42px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.envelope-divider i {
+  font-size: 15px;
+  font-style: normal;
 }
 
 .envelope-date {
-  color: #65502b;
-  font-family: "Playfair Display", serif;
+  margin-top: 5px;
+
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(10px, 2vw, 14px);
   letter-spacing: 3px;
 }
 
 .envelope-hint {
-  color: #88795e;
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
 }
 
+/* Tap button */
 .tap-to-open {
-  color: #927039;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-top: 8px;
+  padding: 4px 12px;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--gold-dark);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  animation: envelopePulse 2s infinite;
+  cursor: pointer;
 }
 
+.tap-to-open span {
+  margin-top: 2px;
+  font-size: 17px;
+}
+
+/* Small footer below envelope */
+.envelope-bottom-note {
+  position: relative;
+  z-index: 2;
+
+  color: var(--gold-dark);
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* Opening animation */
+.luxury-envelope.opening .envelope-top {
+  transform: rotateX(180deg);
+}
+
+.luxury-envelope.opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.35);
+}
+
+.luxury-envelope.opening {
+  animation: envelopeLift 1.5s ease forwards;
+}
+
+@keyframes envelopeLift {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  45% {
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  100% {
+    transform: translateY(10px) scale(.96);
+  }
+}
+
+@keyframes envelopePulse {
+  0%, 100% {
+    opacity: .7;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+/* Fade away to the existing welcome page */
+.envelope-screen.envelope-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Mobile layout */
 @media (max-width: 480px) {
+  .envelope-screen {
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .luxury-envelope {
+    width: min(94vw, 410px);
+    aspect-ratio: 1.02 / 1;
+  }
+
   .floral-corner {
-    width: 48%;
+    width: 45%;
   }
 
   .envelope-content {
-    bottom: 4%;
+    top: 61%;
   }
 
   .envelope-label {
     font-size: 7px;
     letter-spacing: 1px;
+  }
+
+  .luxury-envelope h1 {
+    font-size: clamp(35px, 9vw, 46px);
+  }
+
+  .envelope-date {
+    letter-spacing: 2px;
+  }
+
+  .envelope-hint {
+    font-size: 13px;
+  }
+
+  .tap-to-open {
+    margin-top: 5px;
+  }
+}
+
+/* Very short screens */
+@media (max-height: 600px) {
+  .envelope-screen {
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .luxury-envelope {
+    width: min(70vh, 430px);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .luxury-envelope,
+  .envelope-top,
+  .wax-seal,
+  .envelope-screen {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+  .tap-to-open {
+    animation: none;
   }
 }
