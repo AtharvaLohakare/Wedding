@@ -31,6 +31,51 @@ document.body.classList.remove("welcome-active");
 });
 
 
+
+
+
+
+
+
+
+// ==================================
+// AKSHATA SHOWER — FIRST PAGE ONLY
+// ==================================
+
+const akshataContainer = document.getElementById("akshataContainer");
+
+if (
+  akshataContainer &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const grainCount = window.innerWidth < 600 ? 22 : 36;
+
+  for (let i = 0; i < grainCount; i++) {
+    const grain = document.createElement("span");
+
+    grain.className = "akshata-grain";
+    grain.style.left = Math.random() * 100 + "%";
+    grain.style.animationDuration =
+      (8 + Math.random() * 8) + "s";
+    grain.style.animationDelay =
+      (Math.random() * 12) + "s";
+
+    akshataContainer.appendChild(grain);
+  }
+}
+
+function stopAkshataShower() {
+  if (akshataContainer) {
+    akshataContainer.remove();
+  }
+}
+
+
+
+
+
+
+
 // Music play / pause button
 musicButton.addEventListener("click", async () => {
 
@@ -298,6 +343,7 @@ if (envelopeScreen && luxuryEnvelope) {
     }
 
     luxuryEnvelope.classList.add("opening");
+    stopAkshataShower();
 
     // Fade away after the flap opens
     setTimeout(function () {

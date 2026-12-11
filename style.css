@@ -2056,3 +2056,68 @@ body.welcome-active {
     max-height: 45%;
   }
 }
+
+
+
+
+
+/* AKSHATA SHOWER — FIRST ENVELOPE PAGE ONLY */
+.akshata-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.akshata-grain {
+  position: absolute;
+  top: -24px;
+  display: block;
+  width: 5px;
+  height: 11px;
+  border-radius: 80% 35% 80% 35%;
+  background: linear-gradient(
+    135deg,
+    #fff4c8 0%,
+    #e9c66e 52%,
+    #c79b43 100%
+  );
+  box-shadow: 0 0 5px rgba(198, 168, 117, .22);
+  opacity: 0;
+  animation: akshata-fall linear infinite;
+  will-change: transform, opacity;
+}
+
+.akshata-grain:nth-child(3n) {
+  width: 4px;
+  height: 9px;
+}
+
+.akshata-grain:nth-child(4n) {
+  width: 6px;
+  height: 12px;
+}
+
+@keyframes akshata-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .72; }
+  50% {
+    transform: translate3d(26px, 52vh, 0) rotate(210deg);
+    opacity: .68;
+  }
+  100% {
+    transform: translate3d(-18px, 112vh, 0) rotate(430deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akshata-grain {
+    display: none;
+    animation: none;
+  }
+}
