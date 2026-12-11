@@ -1807,3 +1807,178 @@ body.welcome-active {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+
+/* ==========================================
+   WEDDING INVITATION FRAME - RESPONSIVE FIX
+========================================== */
+
+/* Full-page wedding stationery background */
+.envelope-screen {
+  box-sizing: border-box;
+  isolation: isolate;
+
+  background:
+    radial-gradient(ellipse at 0% 0%,
+      rgba(198,168,117,.20), transparent 38%),
+    radial-gradient(ellipse at 100% 100%,
+      rgba(113,133,117,.17), transparent 40%),
+    linear-gradient(135deg, #fffdf8, #f6f0e5 55%, #fffaf1);
+}
+
+/* Responsive double-gold page border */
+.envelope-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+
+  inset: clamp(8px, 2.2vw, 25px);
+
+  border: 1px solid rgba(181,143,79,.75);
+  outline: 1px solid rgba(181,143,79,.35);
+  outline-offset: clamp(3px, .7vw, 7px);
+
+  border-radius: clamp(3px, .8vw, 9px);
+  box-sizing: border-box;
+
+  pointer-events: none;
+}
+
+/* Delicate ornamental corner details */
+.envelope-screen::after {
+  content: "❧";
+  position: absolute;
+  z-index: 0;
+
+  top: clamp(18px, 4vw, 42px);
+  right: clamp(20px, 5vw, 55px);
+
+  color: rgba(166,132,77,.55);
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 5vw, 42px);
+
+  pointer-events: none;
+}
+
+/* Keep the invitation above the decorative frame */
+.luxury-envelope {
+  position: relative;
+  z-index: 1;
+
+  box-sizing: border-box;
+
+  border: clamp(1px, .25vw, 2px) solid #c6a875;
+  outline: 1px solid rgba(198,168,117,.5);
+  outline-offset: clamp(3px, .8vw, 6px);
+
+  border-radius: 3px;
+
+  box-shadow:
+    0 2px 4px rgba(100,80,50,.08),
+    0 18px 45px rgba(85,75,80,.17),
+    0 35px 65px rgba(85,75,80,.08);
+}
+
+/* Fine inner gold frame */
+.envelope-body::after {
+  inset: clamp(6px, 1.5vw, 12px);
+  border: 1px solid rgba(198,168,117,.55);
+}
+
+/* More natural floral corner placement */
+.floral-corner {
+  width: clamp(95px, 36%, 195px);
+  max-width: 42%;
+  height: auto;
+  object-fit: contain;
+}
+
+.floral-top {
+  top: 0;
+  left: 0;
+}
+
+.floral-bottom {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+/* Keep envelope centered within the frame */
+.envelope-screen {
+  padding:
+    max(28px, env(safe-area-inset-top))
+    clamp(18px, 5vw, 48px)
+    max(28px, env(safe-area-inset-bottom));
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .envelope-screen::before {
+    inset: clamp(14px, 2.5vw, 24px);
+  }
+
+  .luxury-envelope {
+    width: min(82vw, 470px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .envelope-screen {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .envelope-screen::before {
+    inset: 9px;
+    outline-offset: 3px;
+  }
+
+  .envelope-screen::after {
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+  }
+
+  .luxury-envelope {
+    width: min(88vw, 410px);
+    outline-offset: 3px;
+  }
+
+  .floral-corner {
+    width: 38%;
+    max-width: 42%;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .envelope-screen::before {
+    inset: 7px;
+    outline-offset: 2px;
+  }
+
+  .luxury-envelope {
+    width: 86vw;
+    outline-offset: 2px;
+  }
+
+  .floral-corner {
+    width: 35%;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .envelope-screen::before {
+    inset: 7px;
+  }
+
+  .envelope-screen {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
