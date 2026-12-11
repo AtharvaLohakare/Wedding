@@ -266,3 +266,61 @@ function startScrollHint() {
     }
   }, 5500);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ==========================================
+// FIRST SCREEN: ENVELOPE TO EXISTING INVITATION
+// ==========================================
+
+const envelopeScreen = document.getElementById("envelopeScreen");
+const luxuryEnvelope = document.getElementById("luxuryEnvelope");
+
+if (envelopeScreen && luxuryEnvelope) {
+
+  // Clicking anywhere on the envelope
+  // reveals your EXISTING welcome screen.
+
+  luxuryEnvelope.addEventListener("click", function() {
+
+    envelopeScreen.classList.add("envelope-hidden");
+
+    // Remove the first screen after its fade-out.
+    setTimeout(function() {
+
+      envelopeScreen.style.display = "none";
+
+    }, 950);
+
+  });
+
+}
+
+
+
+
+if (envelopeScreen && luxuryEnvelope) {
+  luxuryEnvelope.addEventListener("click", function () {
+    if (luxuryEnvelope.classList.contains("opening")) return;
+
+    luxuryEnvelope.classList.add("opening");
+
+    setTimeout(function () {
+      envelopeScreen.classList.add("envelope-hidden");
+    }, 1100);
+
+    setTimeout(function () {
+      envelopeScreen.style.display = "none";
+    }, 2100);
+  });
+}
