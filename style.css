@@ -1982,3 +1982,29 @@ body.welcome-active {
     padding-bottom: 15px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+/* Ganpati image on first envelope flap */
+.envelope-top .ganesh-emblem {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: clamp(75px, 20vw, 125px);
+  height: auto;
+
+  object-fit: contain;
+  display: block;
+
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(65, 48, 25, 0.2));
+}
