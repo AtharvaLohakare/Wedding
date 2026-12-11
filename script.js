@@ -101,7 +101,7 @@ musicButton.addEventListener("click", async () => {
 
 
 // Wedding countdown
-const weddingDate = new Date("2027-01-27T00:00:00+05:30").getTime();
+const weddingDate = new Date("2027-01-27T09:56:00+05:30").getTime();
 
 function updateCountdown() {
 
