@@ -35,6 +35,19 @@ openInvitation.addEventListener("click", async () => {
 
 
 
+// Automatically open the invitation after 5 seconds
+setTimeout(() => {
+  if (
+    welcomeScreen &&
+    !welcomeScreen.classList.contains("hide")
+  ) {
+    openInvitation.click();
+  }
+},6000);
+
+
+
+
 
 
 
