@@ -14,7 +14,7 @@ document.body.classList.add("welcome-active");
 openInvitation.addEventListener("click", async () => {
 
   document.documentElement.classList.remove("welcome-active");
-document.body.classList.remove("welcome-active");
+  document.body.classList.remove("welcome-active");
 
   welcomeScreen.classList.add("hide");
   startScrollHint();
@@ -271,46 +271,205 @@ if ("IntersectionObserver" in window) {
 
 
 
-// Very gentle automatic scroll hint
-// Gentle scroll hint after opening invitation
+
+
+
+
+
+
+
+
+
+
 function startScrollHint() {
-  let userScrolled = false;
+  const sections = Array.from(
+    document.querySelectorAll(
+      "#invitation, #family, #countdown, #date, #venue, .footer"
+    )
+  );
 
-  const stopAutoScroll = () => {
-    userScrolled = true;
-  };
+  if (
+    sections.length === 0 ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
 
-  window.addEventListener("wheel", stopAutoScroll, { once: true });
-  window.addEventListener("touchmove", stopAutoScroll, { once: true });
+  const root = document.documentElement;
+  const oldScrollBehavior = root.style.scrollBehavior;
 
-  setTimeout(() => {
-    if (!userScrolled && window.scrollY < 5) {
-      const start = window.scrollY;
-      const distance = 50;
-      const duration = 3500;
-      const startTime = performance.now();
+  let animationFrame = null;
+  let pauseTimer = null;
+  let resumeTimer = null;
+  let sectionIndex = 0;
+  let lastTime = null;
+  let stopped = false;
+  let waitingForUser = false;
 
-      function gentleScroll(currentTime) {
-        if (userScrolled) return;
+  const speed = 33; // pixels per second
+  const readingPause = 10000; // 10 seconds at each section
+  const userIdleTime = 5000; // resume 8 seconds after user stops
 
-        const progress = Math.min(
-          (currentTime - startTime) / duration,
-          1
-        );
+  root.style.scrollBehavior = "auto";
 
-        const ease = progress * progress * (3 - 2 * progress);
-
-        window.scrollTo(0, start + distance * ease);
-
-        if (progress < 1) {
-          requestAnimationFrame(gentleScroll);
-        }
-      }
-
-      requestAnimationFrame(gentleScroll);
+  function stopAnimation() {
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
     }
-  }, 5500);
+    lastTime = null;
+  }
+
+  function findNextSection() {
+    const currentPosition = window.scrollY;
+
+    sectionIndex = sections.findIndex(section => {
+      const sectionTop =
+        section.getBoundingClientRect().top + window.scrollY;
+
+      return sectionTop > currentPosition + 80;
+    });
+
+    if (sectionIndex === -1) {
+      finishScrolling();
+      return false;
+    }
+
+    return true;
+  }
+
+  function finishScrolling() {
+    stopped = true;
+    stopAnimation();
+
+    clearTimeout(pauseTimer);
+    clearTimeout(resumeTimer);
+
+    root.style.scrollBehavior = oldScrollBehavior;
+
+    window.removeEventListener("wheel", handleUserScroll);
+    window.removeEventListener("touchstart", handleUserScroll);
+    window.removeEventListener("keydown", handleUserScroll);
+  }
+
+  function pauseForReading() {
+    stopAnimation();
+
+    clearTimeout(pauseTimer);
+
+    pauseTimer = setTimeout(() => {
+      if (!stopped && !waitingForUser) {
+        sectionIndex++;
+        startAutomaticScroll();
+      }
+    }, readingPause);
+  }
+
+  function animateScroll(timestamp) {
+    if (stopped || waitingForUser) return;
+
+    if (lastTime === null) {
+      lastTime = timestamp;
+    }
+
+    const elapsed = Math.min((timestamp - lastTime) / 1000, 0.05);
+    lastTime = timestamp;
+
+    const nextSection = sections[sectionIndex];
+
+    if (!nextSection) {
+      finishScrolling();
+      return;
+    }
+
+    const targetPosition =
+      nextSection.getBoundingClientRect().top + window.scrollY;
+
+    const remaining = targetPosition - window.scrollY;
+
+    if (remaining <= 2) {
+      window.scrollTo(0, targetPosition);
+      pauseForReading();
+      return;
+    }
+
+    const movement = Math.min(remaining, speed * elapsed);
+
+    window.scrollTo(0, window.scrollY + movement);
+
+    animationFrame = requestAnimationFrame(animateScroll);
+  }
+
+  function startAutomaticScroll() {
+    if (stopped || waitingForUser || document.hidden) return;
+
+    if (!sections[sectionIndex] && !findNextSection()) {
+      return;
+    }
+
+    stopAnimation();
+    animationFrame = requestAnimationFrame(animateScroll);
+  }
+
+  function handleUserScroll() {
+    if (stopped) return;
+
+    waitingForUser = true;
+
+    stopAnimation();
+    clearTimeout(pauseTimer);
+    clearTimeout(resumeTimer);
+
+    resumeTimer = setTimeout(() => {
+      if (stopped) return;
+
+      waitingForUser = false;
+
+      if (findNextSection()) {
+        startAutomaticScroll();
+      }
+    }, userIdleTime);
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      stopAnimation();
+      return;
+    }
+
+    lastTime = null;
+
+    if (!stopped && !waitingForUser) {
+      startAutomaticScroll();
+    }
+  }
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibilityChange
+  );
+
+  window.addEventListener("wheel", handleUserScroll, {
+    passive: true
+  });
+
+  window.addEventListener("touchstart", handleUserScroll, {
+    passive: true
+  });
+
+  window.addEventListener("keydown", handleUserScroll);
+
+  // Start automatic scrolling 5 seconds after opening
+  setTimeout(() => {
+    if (!stopped) {
+      findNextSection();
+      startAutomaticScroll();
+    }
+  }, 5000);
 }
+
+
+
 
 
 
