@@ -297,7 +297,7 @@ if ("IntersectionObserver" in window) {
 function startScrollHint() {
   const sections = Array.from(
     document.querySelectorAll(
-      "#invitation, #family, #countdown, #date, #venue, .footer"
+      "#date, #venue, #family, #invitation, #countdown, .footer"
     )
   );
 
