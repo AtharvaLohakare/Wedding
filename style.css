@@ -2121,3 +2121,52 @@ body.welcome-active {
     animation: none;
   }
 }
+
+
+
+
+/* SMOOTH LUXURY WAX SEAL GLOW */
+
+.wax-seal {
+  animation: smoothWaxGlow 4s ease-in-out infinite alternate;
+}
+
+.wax-seal span {
+  animation: smoothFlower 4s ease-in-out infinite alternate;
+}
+
+@keyframes smoothWaxGlow {
+  from {
+    box-shadow:
+      0 4px 12px rgba(85, 75, 80, .20),
+      0 0 5px rgba(198, 168, 117, .10),
+      inset 0 0 8px rgba(255,255,255,.25);
+  }
+
+  to {
+    box-shadow:
+      0 4px 16px rgba(85, 75, 80, .20),
+      0 0 18px rgba(218, 183, 119, .38),
+      0 0 30px rgba(218, 183, 119, .15),
+      inset 0 0 12px rgba(255,255,255,.4);
+  }
+}
+
+@keyframes smoothFlower {
+  from {
+    transform: scale(1);
+    opacity: .9;
+  }
+
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wax-seal,
+  .wax-seal span {
+    animation: none !important;
+  }
+}
