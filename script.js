@@ -312,8 +312,8 @@ function startScrollHint() {
   let stopped = false;
   let waitingForUser = false;
 
-  const speed = 35; // pixels per second
-  const readingPause = 8000; // 10 seconds at each section
+  const speed = 100; // pixels per second
+  const readingPause = 5000; // 10 seconds at each section
   const userIdleTime = 5000; // resume 8 seconds after user stops
 
   root.style.scrollBehavior = "auto";
