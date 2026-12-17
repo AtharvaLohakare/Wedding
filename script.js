@@ -43,7 +43,7 @@ setTimeout(() => {
   ) {
     openInvitation.click();
   }
-},6000);
+}, 6000);
 
 
 
@@ -525,6 +525,17 @@ if (envelopeScreen && luxuryEnvelope) {
     // Reveal the existing welcome screen
     setTimeout(function () {
       envelopeScreen.style.display = "none";
+
+      // Automatically open invitation 6 seconds after welcome appears
+      setTimeout(() => {
+        if (
+          welcomeScreen &&
+          !welcomeScreen.classList.contains("hide")
+        ) {
+          openInvitation.click();
+        }
+      }, 6000);
+
     }, 2100);
 
   });
