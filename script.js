@@ -11,21 +11,25 @@ document.documentElement.classList.add("welcome-active");
 document.body.classList.add("welcome-active");
 
 // Open invitation
+// Open invitation and start music
 openInvitation.addEventListener("click", async () => {
 
   document.documentElement.classList.remove("welcome-active");
   document.body.classList.remove("welcome-active");
 
   welcomeScreen.classList.add("hide");
+
   startScrollHint();
 
-  // Start music after the guest clicks
+  // Start wedding music
   try {
     await weddingMusic.play();
+
     musicButton.classList.add("playing");
     musicButton.setAttribute("aria-label", "Pause music");
+
   } catch (error) {
-    console.log("Music could not start automatically.");
+    console.log("Browser blocked automatic music playback.");
   }
 
 });
@@ -33,17 +37,6 @@ openInvitation.addEventListener("click", async () => {
 
 
 
-
-
-// Automatically open the invitation after 5 seconds
-setTimeout(() => {
-  if (
-    welcomeScreen &&
-    !welcomeScreen.classList.contains("hide")
-  ) {
-    openInvitation.click();
-  }
-}, 6000);
 
 
 
